@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>진료지침 케이스 도우미 (시연판) · 대한결핵및호흡기학회</title>
+<style>
+:root{
+  --navy:#16324f; --teal:#1f7a8c; --teal-l:#e6f2f4; --ink:#1d2733; --muted:#5d6b7a;
+  --line:#d9e1e8; --bg:#f5f7f9; --card:#fff; --warn:#b4541a; --warn-l:#fdf1e8;
+  --ok:#2e7d4f; --ok-l:#e9f5ee; --bad:#b3261e; --bad-l:#fbeceb; --mid:#a06a00; --mid-l:#fff6e0;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.55;font-size:15px}
+header{background:var(--navy);color:#fff;padding:18px 20px}
+header .wrap{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+header h1{margin:0;font-size:20px;font-weight:700;letter-spacing:-.2px}
+header .sub{opacity:.8;font-size:13px}
+.badge{display:inline-block;background:#f2b134;color:#2b1d00;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px}
+main{max-width:1180px;margin:0 auto;padding:16px}
+.notice{background:var(--warn-l);border:1px solid #f0cfb5;color:#6b3410;border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.card h2{font-size:16px;margin:0 0 10px}
+.card h3{font-size:14px;margin:14px 0 6px;color:var(--navy)}
+textarea{width:100%;min-height:84px;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;resize:vertical}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:600}
+.btn.ghost{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--teal-l);color:#0f4f5c}
+.chip.miss{background:var(--mid-l);color:#6b4700}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:2px solid var(--line);margin-bottom:14px}
+.tab{background:none;border:0;padding:10px 14px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px}
+.tab.on{color:var(--navy);border-bottom-color:var(--teal)}
+.tab .soon{font-size:10px;font-weight:600;color:#8a96a3;margin-left:4px}
+.modes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.mode{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;font-size:13px;color:var(--muted)}
+.mode.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.f{margin-bottom:11px}
+.f label.t{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+.f .h{font-size:12px;color:var(--muted);margin-top:2px}
+.f input[type=number],.f select{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:inherit;background:#fff}
+.f input.filled,.f select.filled{border-color:var(--teal);background:#f4fafb}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.ck{display:flex;gap:7px;align-items:flex-start;font-size:13px;margin:4px 0}
+.ck input{margin-top:3px}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:8px 12px 10px;margin:0 0 11px}
+legend{font-size:13px;font-weight:700;padding:0 4px;color:var(--navy)}
+.result{position:sticky;top:12px}
+.verdict{border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.verdict .k{font-size:12px;font-weight:700;opacity:.8}
+.verdict .v{font-size:19px;font-weight:800;letter-spacing:-.3px}
+.verdict .d{font-size:13px;margin-top:2px}
+.v-ok{background:var(--ok-l);color:#174d2f}.v-mid{background:var(--mid-l);color:#5b3c00}
+.v-bad{background:var(--bad-l);color:#7a1610}.v-info{background:var(--teal-l);color:#0f4652}
+.vrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.plan{border-left:4px solid var(--teal);background:#fafcfd;border-radius:0 10px 10px 0;padding:10px 14px;margin:8px 0}
+.plan .rx{font-size:17px;font-weight:800;color:var(--navy)}
+ul.items{margin:6px 0 0;padding-left:18px}
+ul.items li{margin:3px 0}
+.cite{display:inline-block;font-size:11px;font-weight:600;color:#0f5c6b;background:var(--teal-l);border-radius:5px;padding:0 6px;margin-left:4px;white-space:nowrap;text-decoration:none}
+a.cite:hover{text-decoration:underline}
+.flag{background:var(--warn-l);border-radius:8px;padding:8px 12px;margin:6px 0;font-size:13.5px}
+.need{background:var(--mid-l);border-radius:8px;padding:8px 12px;margin:6px 0;font-size:13.5px}
+.empty{color:var(--muted);font-size:14px;padding:20px 4px}
+.soonbox{color:var(--muted)}
+footer{max-width:1180px;margin:10px auto 30px;padding:0 16px;color:var(--muted);font-size:12px}
+.hidden{display:none}
+small.muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>진료지침 케이스 도우미</h1><span class="badge">시연판</span>
+  <span class="sub">대한결핵및호흡기학회 진료지침 기반 · COPD 2024 · 천식 2026 · 병원획득 폐렴 2023 · 결핵 5판 · ILD 2023</span>
+</div></header>
+
+<main>
+  <div class="notice">
+    <b>의료진용 참고 도구입니다.</b> 입력값을 학회 진료지침의 분류 기준·치료 흐름도에 대입해 <b>해당 권고를 요약</b>해 보여줄 뿐이며, 진단이나 처방을 대신하지 않습니다.
+    최종 판단은 진료 의사에게 있습니다. 환자 이름·등록번호 등 개인정보는 입력하지 마세요(입력값은 이 브라우저 밖으로 전송되지 않습니다).
+  </div>
+
+  <section class="card">
+    <h2>케이스 자유 입력 <small class="muted">(선택)</small></h2>
+    <textarea id="free" placeholder="예) 68세 남자 COPD, 과거 흡연. LABA/LAMA 사용 중인데 지난 1년간 악화 2회(1회 입원). 호산구 340, FEV1 45%, CAT 18, 기침·가래 많음"></textarea>
+    <div class="row">
+      <button class="btn" id="parseBtn">입력칸 자동 채우기</button>
+      <button class="btn ghost" id="exBtn">예시 넣기</button>
+      <small class="muted">문장에서 질환·수치·현재 치료를 찾아 아래 입력칸을 채우고, 판정에 필요한데 빠진 항목을 알려줍니다.</small>
+    </div>
+    <div id="parseOut"></div>
+  </section>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab on" data-tab="copd">COPD</button>
+    <button class="tab" data-tab="asthma">천식</button>
+    <button class="tab" data-tab="hap">병원획득 폐렴</button>
+    <button class="tab" data-tab="tb">결핵</button>
+    <button class="tab" data-tab="ild">ILD</button>
+  </nav>
+
+  <!-- ================= COPD ================= -->
+  <section id="tab-copd" class="tabpane">
+    <div class="modes" data-group="copd">
+      <button class="mode on" data-mode="stable">안정 시 평가 · 치료</button>
+      <button class="mode" data-mode="ae">급성악화 중증도</button>
+    </div>
+
+    <div class="grid" id="copd-stable">
+      <form class="card" id="f-copd" autocomplete="off">
+        <h2>환자 정보</h2>
+        <fieldset><legend>지난 1년 급성악화</legend>
+          <div class="two">
+            <div class="f"><label class="t">외래 치료 악화 (회)</label><input type="number" min="0" name="modEx"><div class="h">항생제·경구스테로이드가 필요했던 악화</div></div>
+            <div class="f"><label class="t">입원·응급실 악화 (회)</label><input type="number" min="0" name="sevEx"></div>
+          </div>
+        </fieldset>
+        <div class="two">
+          <div class="f"><label class="t">혈중 호산구 (/μL)</label><input type="number" min="0" name="eos"></div>
+          <div class="f"><label class="t">FEV1 (% 예측치, 기관지확장제 후)</label><input type="number" min="0" max="150" name="fev1"></div>
+        </div>
+        <div class="two">
+          <div class="f"><label class="t">mMRC</label><select name="mmrc"><option value="">-</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+          <div class="f"><label class="t">CAT</label><input type="number" min="0" max="40" name="cat"></div>
+        </div>
+        <div class="f"><label class="t">현재 유지 치료</label>
+          <select name="tx">
+            <option value="">-</option>
+            <option value="none">없음 (치료 시작)</option>
+            <option value="mono">LAMA 또는 LABA 단독</option>
+            <option value="laba_lama">LABA + LAMA</option>
+            <option value="ics_laba">ICS + LABA</option>
+            <option value="triple">ICS + LABA + LAMA (삼제)</option>
+          </select></div>
+        <div class="f"><label class="t">흡연</label>
+          <select name="smoke"><option value="">-</option><option value="current">현재 흡연</option><option value="former">과거 흡연</option><option value="never">비흡연</option></select></div>
+        <div class="ck"><input type="checkbox" name="cb" id="c-cb"><label for="c-cb">만성기관지염 (만성 기침·가래, 또는 CAT 기침 ≥3 이면서 가래 ≥3)</label></div>
+        <div class="ck"><input type="checkbox" name="asthmaHx" id="c-ah"><label for="c-ah">천식 과거력 있음</label></div>
+        <div class="row"><button type="reset" class="btn ghost">초기화</button></div>
+      </form>
+      <div class="result" id="r-copd"></div>
+    </div>
+
+    <div class="grid hidden" id="copd-ae">
+      <form class="card" id="f-copdae" autocomplete="off">
+        <h2>급성악화 평가 <small class="muted">(로마 제안)</small></h2>
+        <div class="three">
+          <div class="f"><label class="t">호흡곤란 VAS</label><input type="number" min="0" max="10" name="vas"><div class="h">0–10</div></div>
+          <div class="f"><label class="t">호흡수 (/분)</label><input type="number" min="0" name="rr"></div>
+          <div class="f"><label class="t">맥박 (/분)</label><input type="number" min="0" name="hr"></div>
+        </div>
+        <div class="two">
+          <div class="f"><label class="t">SpO₂ (%)</label><input type="number" min="50" max="100" name="spo2"><div class="h">대기 중 또는 기존 처방 산소 상태</div></div>
+          <div class="f"><label class="t">CRP (mg/L)</label><input type="number" min="0" step="0.1" name="crp"></div>
+        </div>
+        <div class="ck"><input type="checkbox" name="spo2drop" id="a-drop"><label for="a-drop">평소보다 SpO₂ 3% 넘게 감소</label></div>
+        <fieldset><legend>동맥혈가스 (시행한 경우)</legend>
+          <div class="three">
+            <div class="f"><label class="t">pH</label><input type="number" step="0.01" name="ph"></div>
+            <div class="f"><label class="t">PaCO₂</label><input type="number" name="paco2"></div>
+            <div class="f"><label class="t">PaO₂</label><input type="number" name="pao2"></div>
+          </div>
+        </fieldset>
+        <fieldset><legend>증상 변화</legend>
+          <div class="ck"><input type="checkbox" name="dysp" id="a-d"><label for="a-d">호흡곤란 악화</label></div>
+          <div class="ck"><input type="checkbox" name="sput" id="a-s"><label for="a-s">가래 양 증가</label></div>
+          <div class="ck"><input type="checkbox" name="pur" id="a-p"><label for="a-p">화농성 가래 증가</label></div>
+          <div class="ck"><input type="checkbox" name="vent" id="a-v"><label for="a-v">기계환기(비침습 포함) 필요</label></div>
+        </fieldset>
+        <fieldset><legend>입원 고려 소견</legend>
+          <div class="ck"><input type="checkbox" name="adm1" id="a1"><label for="a1">증상이 심함 (안정 시 호흡곤란 급격한 악화, 의식 변화 등)</label></div>
+          <div class="ck"><input type="checkbox" name="adm2" id="a2"><label for="a2">급성호흡부전</label></div>
+          <div class="ck"><input type="checkbox" name="adm3" id="a3"><label for="a3">새로 생긴 청색증·부종</label></div>
+          <div class="ck"><input type="checkbox" name="adm4" id="a4"><label for="a4">초기 치료에 반응 없음</label></div>
+          <div class="ck"><input type="checkbox" name="adm5" id="a5"><label for="a5">심각한 동반질환 (심부전, 새 부정맥 등)</label></div>
+          <div class="ck"><input type="checkbox" name="adm6" id="a6"><label for="a6">집에서 도움받기 어려움</label></div>
+        </fieldset>
+        <fieldset><legend>항생제 선택 관련 위험인자</legend>
+          <div class="ck"><input type="checkbox" name="r65" id="b1"><label for="b1">65세 이상</label></div>
+          <div class="ck"><input type="checkbox" name="rfev" id="b2"><label for="b2">FEV1 50% 미만</label></div>
+          <div class="ck"><input type="checkbox" name="rfreq" id="b3"><label for="b3">잦은 악화</label></div>
+          <div class="ck"><input type="checkbox" name="rcard" id="b4"><label for="b4">심장질환 동반</label></div>
+          <div class="ck"><input type="checkbox" name="rpseudo" id="b5"><label for="b5">녹농균 감염 위험인자</label></div>
+        </fieldset>
+        <div class="row"><button type="reset" class="btn ghost">초기화</button></div>
+      </form>
+      <div class="result" id="r-copdae"></div>
+    </div>
+  </section>
+
+  <!-- ================= 천식 ================= -->
+  <section id="tab-asthma" class="tabpane hidden">
+    <div class="modes" data-group="asthma">
+      <button class="mode on" data-mode="init">초기 치료 선택</button>
+      <button class="mode" data-mode="fu">추적 · 단계 조정</button>
+      <button class="mode" data-mode="ae">급성악화 중증도</button>
+    </div>
+
+    <div class="grid" id="asthma-init">
+      <form class="card" id="f-ainit" autocomplete="off">
+        <h2>치료 시작 전 상태</h2>
+        <div class="f"><label class="t">현재 증상</label>
+          <select name="symp">
+            <option value="">-</option>
+            <option value="lt2m">한 달에 2번 미만</option>
+            <option value="ge2m">한 달에 2번 이상 (거의 매일은 아님)</option>
+            <option value="daily">거의 매일 문제 / 주 1회 이상 야간 각성 / 폐기능 낮음</option>
+            <option value="dailyLow">매일 증상 + 주 1회 이상 야간 각성 + (폐기능 낮음 또는 최근 악화)</option>
+            <option value="severe">조절되지 않는 중증 상태로 처음 내원</option>
+          </select></div>
+        <div class="ck"><input type="checkbox" name="risk" id="i-r"><label for="i-r">악화 위험인자 있음 (지난 1년 중증 악화, FEV1 &lt;60%, 흡연, 낮은 순응도 등)</label></div>
+        <div class="f"><label class="t">증상 완화제 트랙</label>
+          <select name="track"><option value="1">1안 · 필요시 ICS-formoterol (선호)</option><option value="2">2안 · 필요시 SABA</option></select></div>
+        <div class="row"><button type="reset" class="btn ghost">초기화</button></div>
+      </form>
+      <div class="result" id="r-ainit"></div>
+    </div>
+
+    <div class="grid hidden" id="asthma-fu">
+      <form class="card" id="f-afu" autocomplete="off">
+        <h2>지난 4주 증상 조절</h2>
+        <div class="ck"><input type="checkbox" name="q1" id="q1"><label for="q1">주간 증상 주 3회 이상</label></div>
+        <div class="ck"><input type="checkbox" name="q2" id="q2"><label for="q2">천식으로 인한 야간 수면 방해</label></div>
+        <div class="ck"><input type="checkbox" name="q3" id="q3"><label for="q3">SABA 증상완화제 주 3회 이상 사용</label></div>
+        <div class="ck"><input type="checkbox" name="q4" id="q4"><label for="q4">천식으로 인한 활동 제한</label></div>
+        <h3>현재 치료</h3>
+        <div class="two">
+          <div class="f"><label class="t">치료 단계</label><select name="step"><option value="">-</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+          <div class="f"><label class="t">트랙</label><select name="track"><option value="1">1안 (ICS-formoterol)</option><option value="2">2안 (SABA)</option></select></div>
+        </div>
+        <div class="two">
+          <div class="f"><label class="t">조절 유지 기간 (개월)</label><input type="number" min="0" name="months"><div class="h">증상이 조절된 상태로 지난 기간</div></div>
+          <div class="f"><label class="t">FEV1 (% 예측치)</label><input type="number" min="0" name="fev1"></div>
+        </div>
+        <fieldset><legend>단계 올림 전 확인</legend>
+          <div class="ck"><input type="checkbox" name="tech" id="u1"><label for="u1">흡입기 사용법 확인함 (올바름)</label></div>
+          <div class="ck"><input type="checkbox" name="adh" id="u2"><label for="u2">순응도 양호</label></div>
+        </fieldset>
+        <fieldset><legend>위험인자 · 의뢰 기준</legend>
+          <div class="ck"><input type="checkbox" name="sevEx" id="u3"><label for="u3">지난 12개월 중증 악화 1회 이상</label></div>
+          <div class="ck"><input type="checkbox" name="icu" id="u4"><label for="u4">천식으로 기관삽관·중환자실 치료 기왕력</label></div>
+          <div class="ck"><input type="checkbox" name="ocs2" id="u5"><label for="u5">경구스테로이드 1년에 2번 이상 필요</label></div>
+          <div class="ck"><input type="checkbox" name="food" id="u6"><label for="u6">아나필락시스 또는 확인된 음식물 알레르기</label></div>
+          <div class="ck"><input type="checkbox" name="smoke" id="u7"><label for="u7">흡연 또는 감작 항원·대기오염 노출 지속</label></div>
+        </fieldset>
+        <div class="row"><button type="reset" class="btn ghost">초기화</button></div>
+      </form>
+      <div class="result" id="r-afu"></div>
+    </div>
+
+    <div class="grid hidden" id="asthma-ae">
+      <form class="card" id="f-aae" autocomplete="off">
+        <h2>천식 악화 평가 <small class="muted">(1차 의료기관 흐름도)</small></h2>
+        <div class="f"><label class="t">말하기</label>
+          <select name="talk"><option value="">-</option><option value="sent">문장으로 말할 수 있음</option><option value="words">단어만 말할 수 있음</option></select></div>
+        <div class="three">
+          <div class="f"><label class="t">호흡수</label><input type="number" name="rr"></div>
+          <div class="f"><label class="t">맥박</label><input type="number" name="hr"></div>
+          <div class="f"><label class="t">SpO₂ (%)</label><input type="number" name="spo2"></div>
+        </div>
+        <div class="f"><label class="t">최대호기유량 (% 예측치 또는 개인 최고치)</label><input type="number" name="pef"></div>
+        <div class="ck"><input type="checkbox" name="acc" id="e1"><label for="e1">호흡보조근 사용</label></div>
+        <div class="ck"><input type="checkbox" name="agit" id="e2"><label for="e2">불안해함 / 앞으로 구부리고 앉음</label></div>
+        <div class="ck"><input type="checkbox" name="lt" id="e3"><label for="e3">의식 장애(졸림·혼미) 또는 호흡음 소실</label></div>
+        <div class="row"><button type="reset" class="btn ghost">초기화</button></div>
+      </form>
+      <div class="result" id="r-aae"></div>
+    </div>
+  </section>
+
+  <!-- ================= 병원획득 폐렴 ================= -->
+  <section id="tab-hap" class="tabpane hidden">
+    <div class="modes" data-group="hap">
+      <button class="mode on" data-mode="main">경험적 치료 · 원인균별 · 기간</button>
+    </div>
+    <div class="grid" id="hap-main">
+      <form class="card" id="f-hap" autocomplete="off">
+        <h2>HAP / VAP</h2>
+        <div class="two">
+          <div class="f"><label class="t">유형</label>
+            <select name="type"><option value="">-</option><option value="hap">HAP (입원 48시간 이후 발생)</option><option value="vap">VAP (기도삽관 48시간 이후 발생)</option></select></div>
+          <div class="f"><label class="t">단계</label>
+            <select name="stage"><option value="empiric">경험적 치료 시작</option><option value="culture">배양 결과 확인</option><option value="duration">치료 기간 결정</option></select></div>
+        </div>
+        <fieldset><legend>다제내성 · 사망 위험 <small class="muted">(국외 지침 기준, 지침 p.11에 소개)</small></legend>
+          <div class="ck"><input type="checkbox" name="shock" id="h1"><label for="h1">패혈성 쇼크</label></div>
+          <div class="ck"><input type="checkbox" name="iv90" id="h2"><label for="h2">90일 이내 정주 항생제 사용</label></div>
+          <div class="ck"><input type="checkbox" name="los5" id="h3"><label for="h3">발생 전 5일 이상 입원</label></div>
+          <div class="ck"><input type="checkbox" name="ards" id="h4"><label for="h4">(VAP) 발생 전 급성호흡곤란증후군</label></div>
+          <div class="ck"><input type="checkbox" name="rrt" id="h5"><label for="h5">(VAP) 발생 전 신대체요법</label></div>
+          <div class="ck"><input type="checkbox" name="unit" id="h6"><label for="h6">그람음성균 10% 이상이 단일 약제에 내성인 병동·중환자실</label></div>
+        </fieldset>
+        <div class="f"><label class="t">확인된 원인균</label>
+          <select name="org">
+            <option value="">아직 없음 / 미확인</option>
+            <option value="pa">녹농균 (Pseudomonas aeruginosa)</option>
+            <option value="ab">Acinetobacter 등 포도당 비발효 그람음성균</option>
+            <option value="cr">카바페넴 내성 그람음성균</option>
+            <option value="mrsa">MRSA</option>
+            <option value="other">기타 감수성 균</option>
+          </select></div>
+        <div class="two">
+          <div class="f"><label class="t">항생제 사용 일수</label><input type="number" min="0" name="days"></div>
+          <div class="f"><label class="t">치료 반응</label>
+            <select name="resp"><option value="">-</option><option value="good">좋음 (임상 징후 호전)</option><option value="poor">불충분</option></select></div>
+        </div>
+        <div class="ck"><input type="checkbox" name="immuno" id="h7"><label for="h7">면역저하자</label></div>
+        <div class="ck"><input type="checkbox" name="inapp" id="h8"><label for="h8">초기 항생제가 부적절했음</label></div>
+        <div class="row"><button type="reset" class="btn ghost">초기화</button></div>
+      </form>
+      <div class="result" id="r-hap"></div>
+    </div>
+  </section>
+
+  <!-- ================= 결핵 ================= -->
+  <section id="tab-tb" class="tabpane hidden">
+    <div class="modes" data-group="tb">
+      <button class="mode on" data-mode="rx">활동성 결핵 처방</button>
+      <button class="mode" data-mode="ae">부작용 대처</button>
+      <button class="mode" data-mode="int">치료 중단 후 재개</button>
+      <button class="mode" data-mode="ltbi">잠복결핵 치료</button>
+    </div>
+
+    <div class="grid" id="tb-rx">
+      <form class="card" id="f-tbrx" autocomplete="off">
+        <h2>약제감수성과 환자 정보</h2>
+        <div class="f"><label class="t">감수성 상태</label>
+          <select name="dst">
+            <option value="">-</option>
+            <option value="presumed">감수성 추정 (결과 대기, 내성 위험인자 없음)</option>
+            <option value="confirmed">치료 시작 시 H·R 감수성 확인</option>
+            <option value="hr">이소니아지드 단독내성 (Hr-TB)</option>
+            <option value="mdr_fqs">다제내성/리팜핀내성 · 퀴놀론 감수성 또는 미확인</option>
+            <option value="mdr_fqr">다제내성/리팜핀내성 · 퀴놀론 내성</option>
+          </select></div>
+        <div class="two">
+          <div class="f"><label class="t">체중 (kg)</label><input type="number" min="20" name="wt"></div>
+          <div class="f"><label class="t">나이</label><input type="number" min="0" name="age"></div>
+        </div>
+        <div class="ck"><input type="checkbox" name="noZ" id="t1"><label for="t1">피라진아미드 사용 불가</label></div>
+        <div class="ck"><input type="checkbox" name="cav" id="t2"><label for="t2">치료 시작 시 흉부X선 공동</label></div>
+        <div class="ck"><input type="checkbox" name="cx2" id="t3"><label for="t3">2개월 치료 후 객담 배양 양성</label></div>
+        <fieldset><legend>특수 상황</legend>
+          <div class="ck"><input type="checkbox" name="preg" id="t4"><label for="t4">임신 또는 수유</label></div>
+          <div class="ck"><input type="checkbox" name="liver" id="t5"><label for="t5">간질환</label></div>
+          <div class="ck"><input type="checkbox" name="renal" id="t6"><label for="t6">신부전</label></div>
+          <div class="ck"><input type="checkbox" name="hiv" id="t7"><label for="t7">HIV 감염</label></div>
+          <div class="ck"><input type="checkbox" name="cns" id="t8"><label for="t8">중추신경계·골관절·파종성 결핵</label></div>
+        </fieldset>
+        <div class="row"><button type="reset" class="btn ghost">초기화</button></div>
+      </form>
+      <div class="result" id="r-tbrx"></div>
+    </div>
+
+    <div class="grid hidden" id="tb-ae">
+      <form class="card" id="f-tbae" autocomplete="off">
+        <h2>부작용</h2>
+        <div class="f"><label class="t">종류</label>
+          <select name="kind">
+            <option value="">-</option>
+            <option value="liver">간독성 (간효소 상승)</option>
+            <option value="rash">피부 발진</option>
+            <option value="plt">혈소판 감소 / 자반 (리팜핀 복용 중)</option>
+            <option value="joint">관절통 · 요산 상승 · 통풍</option>
+            <option value="eye">시력 저하 · 색각 변화</option>
+            <option value="gi">위장장애</option>
+          </select></div>
+        <div id="tbae-liver">
+          <div class="f"><label class="t">ALT (정상 상한치의 몇 배)</label><input type="number" min="0" step="0.1" name="altx"></div>
+          <div class="ck"><input type="checkbox" name="hepSx" id="ta1"><label for="ta1">간염 증상 (오심·구토·우상복부 불편·황달 등)</label></div>
+          <div class="ck"><input type="checkbox" name="baseLiver" id="ta2"><label for="ta2">기존 간질환</label></div>
+          <div class="ck"><input type="checkbox" name="sevTB" id="ta3"><label for="ta3">중증 결핵 또는 재투여 기간이 길어 내성 획득이 우려됨</label></div>
+        </div>
+        <div id="tbae-rash">
+          <div class="f"><label class="t">발진 양상</label>
+            <select name="rashSev"><option value="">-</option><option value="mild">국소 · 가려움 정도</option><option value="severe">심한 발진 · 가려움</option><option value="sjs">전신 홍반 + 점막 침범 · 발열 (SJS 의심)</option></select></div>
+        </div>
+        <div id="tbae-joint">
+          <div class="ck"><input type="checkbox" name="gout" id="ta4"><label for="ta4">통풍 발생</label></div>
+        </div>
+        <div class="row"><button type="reset" class="btn ghost">초기화</button></div>
+      </form>
+      <div class="result" id="r-tbae"></div>
+    </div>
+
+    <div class="grid hidden" id="tb-int">
+      <form class="card" id="f-tbint" autocomplete="off">
+        <h2>감수성결핵 6개월 요법 중 중단</h2>
+        <div class="f"><label class="t">중단 시점</label>
+          <select name="phase"><option value="">-</option><option value="intensive">초기 집중치료기 (첫 2개월)</option><option value="maint">유지치료기</option></select></div>
+        <div class="f"><label class="t">중단 기간 (일)</label><input type="number" min="0" name="gap"></div>
+        <div class="f"><label class="t">(유지기) 복용한 유지기 총 용량 비율 (%)</label><input type="number" min="0" max="100" name="pct"></div>
+        <div class="f"><label class="t">치료 시작 시 객담 도말</label>
+          <select name="smear"><option value="">-</option><option value="neg">음성</option><option value="pos">양성</option></select></div>
+        <div class="row"><button type="reset" class="btn ghost">초기화</button></div>
+      </form>
+      <div class="result" id="r-tbint"></div>
+    </div>
+
+    <div class="grid hidden" id="tb-ltbi">
+      <form class="card" id="f-ltbi" autocomplete="off">
+        <h2>잠복결핵감염 치료</h2>
+        <div class="ck"><input type="checkbox" name="activeOut" id="l1"><label for="l1">활동성 결핵을 배제함</label></div>
+        <div class="f"><label class="t">전염원(지표 환자) 감수성</label>
+          <select name="index">
+            <option value="sus">감수성 또는 모름 / 해당 없음</option>
+            <option value="hmono">이소니아지드 단독내성</option>
+            <option value="rmono">리팜핀 단독내성</option>
+            <option value="mdr">다제내성결핵</option>
+          </select></div>
+        <div class="f"><label class="t">체중 (kg)</label><input type="number" min="20" name="wt"></div>
+        <div class="ck"><input type="checkbox" name="ddi" id="l2"><label for="l2">리팜핀과 상호작용이 큰 약 복용 (항응고제, 항전간제, 면역억제제, 항레트로바이러스제 등)</label></div>
+        <div class="ck"><input type="checkbox" name="liverRisk" id="l3"><label for="l3">간독성 위험 (B·C형 간염, 알코올성 간염, 지방간, 간경화, 약물 간질환 병력 등)</label></div>
+        <div class="ck"><input type="checkbox" name="preg" id="l4"><label for="l4">임신</label></div>
+        <div class="ck"><input type="checkbox" name="old" id="l5"><label for="l5">65세 이상</label></div>
+        <div class="row"><button type="reset" class="btn ghost">초기화</button></div>
+      </form>
+      <div class="result" id="r-ltbi"></div>
+    </div>
+  </section>
+
+  <!-- ================= ILD ================= -->
+  <section id="tab-ild" class="tabpane hidden">
+    <div class="modes" data-group="ild">
+      <button class="mode on" data-mode="ila">ILA 평가 · 추적</button>
+      <button class="mode" data-mode="ipf">IPF 진단</button>
+      <button class="mode" data-mode="ppf">진행성 폐섬유증 · 질환별 치료</button>
+      <button class="mode" data-mode="tx">IPF 치료 · 급성악화</button>
+    </div>
+
+    <div class="grid" id="ild-ila">
+      <form class="card" id="f-ila" autocomplete="off">
+        <h2>CT에서 우연히 발견된 간질 이상</h2>
+        <div class="ck"><input type="checkbox" name="incidental" id="i1"><label for="i1">ILD 진단·의심 이력 없이 다른 목적의 CT에서 발견</label></div>
+        <div class="ck"><input type="checkbox" name="ext5" id="i2"><label for="i2">어느 폐 영역이든 비중력성 이상이 5% 이상</label></div>
+        <div class="ck"><input type="checkbox" name="screen" id="i3"><label for="i3">결체조직질환·직업 노출·ILD 가족력 등 고위험군 선별검사에서 발견</label></div>
+        <fieldset><legend>ILA에 해당하지 않는 소견만 있는가</legend>
+          <div class="ck"><input type="checkbox" name="exOnly" id="i4"><label for="i4">중력성 무기폐, 골극 옆 국소 척추주위 섬유화, 흡연 관련 중심소엽 결절만, 경도의 국소 일측성 이상, 간질부종, 흡인 소견 중 하나뿐</label></div>
+        </fieldset>
+        <div class="f"><label class="t">세부 분류</label>
+          <select name="sub"><option value="">-</option><option value="nonsub">비흉막하</option><option value="subnf">흉막하 비섬유성</option><option value="subf">흉막하 섬유성 (견인성 기관지확장·벌집모양 동반 폐 왜곡)</option></select></div>
+        <div class="f"><label class="t">섬유성일 때 패턴</label>
+          <select name="pat"><option value="">-</option><option value="nohc">기저·말초 우세, 벌집모양 없음 (probable UIP)</option><option value="hc">기저·말초 우세, 벌집모양 동반 (UIP)</option><option value="other">기타</option></select></div>
+        <fieldset><legend>진행 위험인자</legend>
+          <div class="ck"><input type="checkbox" name="smk" id="i5"><label for="i5">흡연 · 기타 흡입 노출</label></div>
+          <div class="ck"><input type="checkbox" name="drug" id="i6"><label for="i6">항암치료 · 면역항암제 (예정 포함)</label></div>
+          <div class="ck"><input type="checkbox" name="rt" id="i7"><label for="i7">방사선치료 (예정 포함)</label></div>
+          <div class="ck"><input type="checkbox" name="surg" id="i8"><label for="i8">흉부수술 (예정 포함)</label></div>
+          <div class="ck"><input type="checkbox" name="pftLow" id="i9"><label for="i9">폐기능·가스교환이 정상 하한 근처</label></div>
+        </fieldset>
+        <div class="ck"><input type="checkbox" name="sig" id="i10"><label for="i10">ILD에 준하는 호흡기 증상, 폐기능 이상, 또는 CT상 광범위 병변</label></div>
+        <div class="ck"><input type="checkbox" name="thin" id="i11"><label for="i11">흉부 세절편(&lt;1.5 mm) CT로 평가함</label></div>
+        <div class="row"><button type="reset" class="btn ghost">초기화</button></div>
+      </form>
+      <div class="result" id="r-ila"></div>
+    </div>
+
+    <div class="grid hidden" id="ild-ipf">
+      <form class="card" id="f-ipf" autocomplete="off">
+        <h2>IPF 의심</h2>
+        <div class="ck"><input type="checkbox" name="cause" id="p1"><label for="p1">유발 원인 확인됨 (약물, 결체조직질환, 환경·직업 노출 등)</label></div>
+        <div class="f"><label class="t">HRCT 양상</label>
+          <select name="ct"><option value="">-</option><option value="uip">UIP</option><option value="prob">Probable UIP</option><option value="ind">Indeterminate for UIP</option><option value="alt">Alternative diagnosis</option></select></div>
+        <div class="f"><label class="t">조직 소견</label>
+          <select name="hx"><option value="none">조직검사 안 함 / Indeterminate</option><option value="uip">UIP</option><option value="prob">Probable UIP</option><option value="alt">Alternative diagnosis</option></select></div>
+        <fieldset><legend>"IPF (Likely)" 판단 근거</legend>
+          <div class="ck"><input type="checkbox" name="tb" id="p2"><label for="p2">중등도 이상 견인성 기관지확장 (남 ≥50세 / 여 ≥60세)</label></div>
+          <div class="ck"><input type="checkbox" name="ret70" id="p3"><label for="p3">망상음영 &gt;30% 이면서 70세 이상</label></div>
+          <div class="ck"><input type="checkbox" name="bal" id="p4"><label for="p4">BAL에서 중성구·림프구 증가 없음</label></div>
+          <div class="ck"><input type="checkbox" name="mdd" id="p5"><label for="p5">다학제 논의에서 IPF로 확신</label></div>
+        </fieldset>
+        <div class="row"><button type="reset" class="btn ghost">초기화</button></div>
+      </form>
+      <div class="result" id="r-ipf"></div>
+    </div>
+
+    <div class="grid hidden" id="ild-ppf">
+      <form class="card" id="f-ppf" autocomplete="off">
+        <h2>IPF가 아닌 섬유성 ILD</h2>
+        <div class="f"><label class="t">질환</label>
+          <select name="dx"><option value="">-</option><option value="ra">류마티스관절염 연관 ILD</option><option value="ssc">전신경화증 연관 ILD</option><option value="nsip">특발성 NSIP</option><option value="cop">특발성 기질화폐렴(COP)</option><option value="rbild">RB-ILD / DIP</option><option value="other">기타 섬유성 ILD</option></select></div>
+        <div class="f" id="ssc-sev"><label class="t">(전신경화증) 병기·중증도</label>
+          <select name="sscStage"><option value="">-</option><option value="early">초기</option><option value="modsev">중등도-중증</option></select></div>
+        <h3>지난 1년 진행 (다른 원인으로 설명되지 않음)</h3>
+        <div class="ck"><input type="checkbox" name="sx" id="f1"><label for="f1">호흡기 증상 악화</label></div>
+        <div class="two">
+          <div class="f"><label class="t">FVC 절대값 감소 (%p)</label><input type="number" step="0.1" name="fvc"></div>
+          <div class="f"><label class="t">DLco 감소 (%, 혈색소 보정)</label><input type="number" step="0.1" name="dlco"></div>
+        </div>
+        <fieldset><legend>영상 진행</legend>
+          <div class="ck"><input type="checkbox" name="r1" id="f2"><label for="f2">견인성 기관지확장(증) 증가 · 동반 간유리음영</label></div>
+          <div class="ck"><input type="checkbox" name="r2" id="f3"><label for="f3">새로운 미세 망상음영 또는 망상음영의 거칠어짐</label></div>
+          <div class="ck"><input type="checkbox" name="r3" id="f4"><label for="f4">새로 생기거나 증가한 벌집모양 · 폐엽 용적 감소</label></div>
+        </fieldset>
+        <div class="ck"><input type="checkbox" name="stdFail" id="f5"><label for="f5">표준 치료에도 진행</label></div>
+        <div class="row"><button type="reset" class="btn ghost">초기화</button></div>
+      </form>
+      <div class="result" id="r-ppf"></div>
+    </div>
+
+    <div class="grid hidden" id="ild-tx">
+      <form class="card" id="f-ipftx" autocomplete="off">
+        <h2>IPF 환자</h2>
+        <fieldset><legend>급성악화 진단 기준 (2016)</legend>
+          <div class="ck"><input type="checkbox" name="a1" id="x1"><label for="x1">과거 또는 이번에 진단된 IPF</label></div>
+          <div class="ck"><input type="checkbox" name="a2" id="x2"><label for="x2">급성 진행 (전형적으로 30일 이내 호흡곤란 악화)</label></div>
+          <div class="ck"><input type="checkbox" name="ctDone" id="x3"><label for="x3">흉부 CT 시행함</label></div>
+          <div class="ck"><input type="checkbox" name="a3" id="x4"><label for="x4">CT: 기존 UIP에 새 양측 간유리음영 · 경화</label></div>
+          <div class="ck"><input type="checkbox" name="a4" id="x5"><label for="x5">심부전·수액과다로 완전히 설명되지 않음</label></div>
+        </fieldset>
+        <fieldset><legend>안정 시 관리</legend>
+          <div class="f"><label class="t">항섬유화제</label>
+            <select name="af"><option value="">-</option><option value="none">사용 안 함</option><option value="pir">pirfenidone</option><option value="nin">nintedanib</option></select></div>
+          <div class="ck"><input type="checkbox" name="hypox" id="x6"><label for="x6">안정 시 저산소증 또는 운동 시 SpO₂ 85–89%로 감소</label></div>
+          <div class="ck"><input type="checkbox" name="phSus" id="x7"><label for="x7">폐기능에 비해 심한 호흡곤란·저산소증, 또는 폐동맥 확장·우심실 비대</label></div>
+          <div class="ck"><input type="checkbox" name="oldTx" id="x8"><label for="x8">와파린, 스테로이드+azathioprine+NAC, ambrisentan, imatinib 중 사용 중</label></div>
+        </fieldset>
+        <div class="row"><button type="reset" class="btn ghost">초기화</button></div>
+      </form>
+      <div class="result" id="r-ipftx"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  근거: 대한결핵및호흡기학회 「COPD 진료지침 2024 개정」, 「천식 진료지침 2026 (6차 개정)」, 「성인 병원획득 폐렴 진료 및 항생제 사용 지침(2023)」, 「결핵 진료지침 5판(2024)」, 「ILD 진료지침 2023 1차 개정」. 쪽수는 각 지침의 인쇄 쪽 번호입니다.
+  판정 규칙은 지침의 분류 기준과 치료 흐름도(그림·표)를 그대로 옮긴 것이며, 지침 개정 시 함께 갱신해야 합니다.
+</footer>
+
+<script>
+/* ==========================================================
+   설정: 지침 PDF를 웹에 올려두면 url을 넣어주세요.
+   넣으면 쪽수 표시가 해당 PDF 쪽으로 바로 가는 링크가 됩니다. (예: "pdf/copd2024.pdf")
+   ========================================================== */
+const SOURCES = {
+  copd:   { short: "COPD 2024",  url: "", offset: 0 },
+  asthma: { short: "천식 2026",  url: "", offset: 0 },
+  hap:    { short: "HAP 2023",   url: "", offset: 16 },  // 본문 인쇄 쪽 + 16 = PDF 쪽
+  tb:     { short: "결핵 5판",   url: "", offset: 14 },
+  ild:    { short: "ILD 2023",   url: "", offset: 16 }
+};
+
+/* ---------------- 공통 도우미 ---------------- */
+function cite(src, page, label){
+  const s = SOURCES[src];
+  const txt = `${s.short} p.${page}${label ? " " + label : ""}`;
+  if (s.url) {
+    const p = Number(String(page).split(/[–-]/)[0]) + (s.offset || 0);
+    return `<a class="cite" target="_blank" rel="noopener" href="${s.url}#page=${p}">${txt}</a>`;
+  }
+  return `<span class="cite">${txt}</span>`;
+}
+const num = v => (v === "" || v === null || v === undefined || isNaN(Number(v))) ? null : Number(v);
+
+/* ==========================================================
+   판정 로직 (순수 함수) — 화면과 분리되어 있어 검수·테스트가 쉽습니다.
+   ========================================================== */
+const Logic = {
+
+  /* ---------- COPD 안정 시 ---------- */
+  copdStable(i){
+    const out = { verdicts:[], plans:[], flags:[], needs:[], notes:[] };
+    const mod = num(i.modEx), sev = num(i.sevEx), eos = num(i.eos), fev1 = num(i.fev1);
+    const cat = num(i.cat), mmrc = num(i.mmrc);
+
+    // 1) 위험군 (그림 2-3, p.41–42)
+    let risk = null;
+    if (mod !== null || sev !== null) {
+      const m = mod ?? 0, s = sev ?? 0;
+      risk = (m + s >= 2 || s >= 1) ? "high" : "low";
+      out.verdicts.push(risk === "high"
+        ? { cls:"v-bad", k:"위험군", v:"고위험군", d:`지난 1년 악화 ${m+s}회${s?` (입원·응급실 ${s}회)`:""} ${cite("copd",42,"그림 2-3")}` }
+        : { cls:"v-ok",  k:"위험군", v:"저위험군", d:`지난 1년 악화 ${m+s}회, 입원 악화 없음 ${cite("copd",42,"그림 2-3")}` });
+    } else out.needs.push("지난 1년 악화 횟수(외래·입원)를 넣으면 위험군을 분류합니다.");
+
+    // 2) 폐활량 등급 (p.40)
+    if (fev1 !== null) {
+      const g = fev1 >= 80 ? 1 : fev1 >= 50 ? 2 : fev1 >= 30 ? 3 : 4;
+      const name = ["", "경증", "중등증", "중증", "최중증"][g];
+      out.verdicts.push({ cls: g>=3 ? "v-mid":"v-info", k:"기류제한", v:`GOLD ${g} (${name})`, d:`FEV1 ${fev1}% ${cite("copd",40)}` });
+    }
+    // 3) 증상 (p.38)
+    if (cat !== null || mmrc !== null) {
+      out.verdicts.push({ cls:"v-info", k:"증상 (추적 지표)",
+        v:`${cat!==null?`CAT ${cat}`:""}${cat!==null&&mmrc!==null?" · ":""}${mmrc!==null?`mMRC ${mmrc}`:""}`,
+        d:`2024 지침은 위험군을 악화력으로만 나누며, 증상 점수는 매 방문 변화 추세를 봅니다 ${cite("copd",38)} ${cite("copd",76)}` });
+    }
+
+    const tx = i.tx || "";
+    const total = (mod ?? 0) + (sev ?? 0);
+    const eosBand3 = eos === null ? null : eos < 100 ? "lt100" : eos < 300 ? "100to300" : "ge300";
+
+    // 4) 치료
+    if (!tx) out.needs.push("현재 유지 치료를 고르면 초기 치료 또는 후속 치료를 제시합니다.");
+    else if (risk) {
+      if (tx === "none") {
+        // 그림 3-3 초기 약물 치료 (p.79)
+        if (risk === "low") {
+          out.plans.push({ title:"초기 약물 치료", rx:"LABA + LAMA", why:`저위험군은 호산구와 관계없이 LABA+LAMA 복합제를 일차 치료로 권장 ${cite("copd",78,"")} ${cite("copd",79,"그림 3-3")}` });
+          if (cat !== null && cat < 10) out.notes.push(`CAT 10점 미만에서 LABA+LAMA를 일차로 쓰는 근거는 아직 부족하다고 지침에 명시되어 있습니다(경증에서 tiotropium의 이득을 근거로 권장). ${cite("copd",78)}`);
+        } else if (eos === null) {
+          out.needs.push("고위험군은 혈중 호산구 300/μL 기준으로 초기 치료가 갈립니다. 호산구를 넣어주세요.");
+          out.plans.push({ title:"초기 약물 치료 (호산구에 따라)", rx:"호산구 &lt;300 → LABA + LAMA · ≥300 → ICS + LAMA + LABA", why:cite("copd",79,"그림 3-3") });
+        } else if (eos >= 300) {
+          out.plans.push({ title:"초기 약물 치료", rx:"ICS + LAMA + LABA (삼제)", why:`고위험군 + 호산구 ≥300/μL → 삼제 일차 권장 ${cite("copd",79,"그림 3-3")} · KQ5 강한 권고 ${cite("copd",56)}` });
+        } else {
+          out.plans.push({ title:"초기 약물 치료", rx:"LABA + LAMA", why:`고위험군 + 호산구 &lt;300/μL ${cite("copd",78)} ${cite("copd",79,"그림 3-3")}` });
+        }
+      } else if (total === 0) {
+        out.plans.push({ title:"후속 치료", rx:"현재 치료 유지", why:`지난 1년 악화 없음. 매 방문 증상·흡입기 사용법·순응도·부작용을 확인 ${cite("copd",75,"표 3-5")} ${cite("copd",77)}` });
+      } else {
+        // 그림 3-4 악화 후 후속 약물 치료 (p.80)
+        let target = null, extra = "";
+        if (eos === null) {
+          out.needs.push("악화 후 후속 치료는 혈중 호산구(100 / 300 기준)로 갈립니다. 호산구를 넣어주세요.");
+        } else if (risk === "high") {
+          if (eosBand3 === "lt100") target = "LABA + LAMA";
+          else if (eosBand3 === "100to300") target = "ICS + LABA + LAMA";
+          else { target = "ICS + LAMA + LABA"; extra = " + 항 IL-4R(dupilumab)"; }
+        } else {
+          target = eos >= 300 ? "ICS + LABA + LAMA" : "LABA + LAMA";
+        }
+        if (target) {
+          const curMap = { mono:"단독 기관지확장제", laba_lama:"LABA + LAMA", ics_laba:"ICS + LABA", triple:"ICS + LABA + LAMA" };
+          const targetKey = target.includes("ICS") ? "triple" : "laba_lama";
+          const same = tx === targetKey;
+          const adj = (risk === "high" || eos < 300) ? " ± PDE4 억제제 ± macrolide" : "";
+          out.plans.push({
+            title: `악화 후 후속 치료 (${risk==="high"?"고위험군":"저위험군"}, 호산구 ${eos})`,
+            rx: `${target}${extra}${adj}`,
+            why: `${same ? "이미 해당 기본 치료 중 → 흡입기 사용법·순응도를 먼저 확인하고, 아래 추가 약제를 검토합니다." : `현재 ${curMap[tx]} → ${target}${extra}로 조정을 검토합니다.`} ${cite("copd",80,"그림 3-4")}`
+          });
+          if (eos < 100 && (tx === "triple" || tx === "ics_laba"))
+            out.notes.push(`호산구 100/μL 미만에서는 ICS를 포함한 치료의 이득이 거의 없습니다. ${cite("copd",41)}`);
+        }
+        // 추가 약제
+        const add = [];
+        const adjRelevant = risk === "high" || (eos !== null && eos < 300);
+        if (adjRelevant) {
+          if (fev1 === null) out.needs.push("PDE4 억제제 대상 여부(FEV1 &lt;50% + 만성기관지염)를 보려면 FEV1을 넣어주세요.");
+          else if (fev1 < 50 && i.cb) add.push(`<b>PDE4 억제제(roflumilast)</b>: FEV1 &lt;50% + 만성기관지염 + 악화력 → 추가 가능 ${cite("copd",56)}. 국내 급여는 FEV1 &lt;50% 또는 지속성 기관지확장제에도 연 2회 이상 악화 ${cite("copd",68)}`);
+          else add.push(`PDE4 억제제는 FEV1 &lt;50% + 만성기관지염 환자가 대상이라 현재는 해당하지 않습니다 (FEV1 ${fev1}%, 만성기관지염 ${i.cb ? "있음" : "체크 안 됨"}) ${cite("copd",56)}`);
+        }
+        if (risk === "high" || (eos !== null && eos < 300)) {
+          add.push(`<b>Macrolide</b>: azithromycin 250 mg/일 또는 500 mg 주 3회를 1년간 쓴 연구에서 악화 감소. ${i.smoke==="current" ? "<u>현재 흡연자에서는 효과가 적습니다.</u> " : ""}내성·QT 연장·청력 이상 주의, 1년 넘는 사용은 주의 ${cite("copd","68–69")}`);
+        }
+        if (eos !== null && eos >= 300 && risk === "high")
+          add.push(`<b>Dupilumab</b>: 중등도 이상 악화력 + 호산구 ≥300/μL에서 3상 연구로 악화 감소 확인 ${cite("copd",75)}`);
+        if (add.length) out.plans.push({ title:"추가로 검토할 약제", list:add });
+      }
+    } else if (tx) out.needs.push("위험군이 정해져야 치료를 제시할 수 있습니다.");
+
+    // 5) 확인할 것
+    if (total >= 2) out.flags.push(`최근 1년 악화 2회 이상 → 전문가 의뢰 고려 ${cite("copd",77)}`);
+    if (fev1 !== null && fev1 < 50) out.flags.push(`중증 이상 기류제한 → 전문가 의뢰 고려, 매년 폐기능 추적 ${cite("copd",77)}`);
+    if (i.smoke === "current") out.flags.push(`현재 흡연 → 매 방문 금연 프로그램 참여를 강하게 권고 ${cite("copd",77)}`);
+    if (i.smoke === "current" || i.smoke === "former") out.flags.push(`흡연력 있는 COPD → 매년 저선량 흉부 CT 권장 ${cite("copd",78)}`);
+    else if (i.smoke === "never") out.flags.push(`비흡연 COPD도 국내 자료상 폐암 위험이 비슷해 저선량 CT를 고려할 수 있음 ${cite("copd",78)}`);
+    if (i.asthmaHx) out.notes.push(`천식 과거력만으로 ICS 포함 약제를 권하지 않습니다. 국내 연구에서 ICS 효과와 관련된 것은 호산구 ≥300/μL뿐이었습니다. ${cite("copd",79)}`);
+    return out;
+  },
+
+  /* ---------- COPD 급성악화 ---------- */
+  copdAE(i){
+    const out = { verdicts:[], plans:[], flags:[], needs:[], notes:[] };
+    const vas=num(i.vas), rr=num(i.rr), hr=num(i.hr), spo2=num(i.spo2), crp=num(i.crp), ph=num(i.ph), paco2=num(i.paco2), pao2=num(i.pao2);
+    const crit = [
+      ["호흡곤란 VAS ≥5", vas, v => v >= 5],
+      ["호흡수 ≥24", rr, v => v >= 24],
+      ["맥박 ≥95", hr, v => v >= 95],
+      ["SpO₂ &lt;92% 또는 &gt;3% 감소", (spo2 !== null || i.spo2drop) ? 1 : null, () => (spo2 !== null && spo2 < 92) || !!i.spo2drop],
+      ["CRP ≥10 mg/L", crp, v => v >= 10],
+    ];
+    const known = crit.filter(c => c[1] !== null);
+    const met = known.filter(c => c[2](c[1]));
+    const unknown = crit.length - known.length;
+    const severe = paco2 !== null && ph !== null && paco2 > 45 && ph < 7.35;
+
+    let level = null;
+    if (severe) level = "severe";
+    else if (met.length >= 3) level = "moderate";
+    else if (known.length) level = (met.length + unknown >= 3) ? "possible" : "mild";
+
+    if (!known.length && !severe) out.needs.push("VAS, 호흡수, 맥박, SpO₂, CRP 중 측정한 값을 넣으면 중증도를 분류합니다.");
+    if (level === "severe") out.verdicts.push({cls:"v-bad",k:"악화 중증도",v:"중증",d:`고탄산혈증 + 산증 (PaCO₂ ${paco2}, pH ${ph}) ${cite("copd",135,"그림 5-1")}`});
+    if (level === "moderate") out.verdicts.push({cls:"v-mid",k:"악화 중증도",v:"중등증",d:`5개 지표 중 ${met.length}개 충족: ${met.map(c=>c[0]).join(", ")} ${cite("copd",135,"그림 5-1")}`});
+    if (level === "mild") out.verdicts.push({cls:"v-ok",k:"악화 중증도",v:"경증",d:`충족 ${met.length}개 / 측정 ${known.length}개 ${cite("copd",135,"그림 5-1")}`});
+    if (level === "possible") {
+      out.verdicts.push({cls:"v-mid",k:"악화 중증도",v:"경증 ~ 중등증",d:`현재 ${met.length}개 충족, 미측정 ${unknown}개에 따라 중등증(3개 이상)이 될 수 있음 ${cite("copd",135,"그림 5-1")}`});
+      out.needs.push("미측정: " + crit.filter(c => c[1] === null).map(c => c[0]).join(", "));
+    }
+    if (!severe && paco2 !== null && ph === null) out.needs.push("PaCO₂가 있으면 pH도 넣어주세요 (중증 = PaCO₂ >45 이면서 pH <7.35).");
+    if (level === "moderate" && ((pao2 !== null && pao2 <= 60) || (paco2 !== null && paco2 > 45)))
+      out.notes.push(`저산소혈증이나 산증 없는 고탄산혈증은 중등증에서도 보일 수 있습니다. ${cite("copd",135)}`);
+
+    // 입원
+    const adm = ["adm1","adm2","adm3","adm4","adm5","adm6"].filter(k => i[k]);
+    if (level === "moderate" || level === "severe")
+      out.flags.push(`중등증 이상 → 입원 치료 적응이 될 수 있음${adm.length ? ` (입원 고려 소견 ${adm.length}개 동반)` : ""} ${cite("copd","135–136","표 5-1")}`);
+    else if (level && adm.length)
+      out.flags.push(`경증이지만 입원 고려 소견 ${adm.length}개 → 입원 치료 적응이 될 수 있음 ${cite("copd","135–136","표 5-1")}`);
+
+    // 치료
+    const tx = [];
+    tx.push(`속효성 베타작용제 단독 또는 속효성 항콜린제와 함께 먼저 사용. 정맥 메틸잔틴은 권하지 않음 ${cite("copd",136)}`);
+    if (level && level !== "mild") tx.push(`전신스테로이드: <b>prednisolone 40 mg/일 × 5일</b>. 악화가 분명한 환자에게만, 장기 투여는 폐렴·사망 증가 우려 ${cite("copd",136)}`);
+    else tx.push(`전신스테로이드는 악화가 분명할 때 prednisolone 40 mg/일 × 5일 ${cite("copd",136)}`);
+    const cardinal = [i.dysp, i.sput, i.pur].filter(Boolean).length;
+    const abx = i.vent || cardinal === 3 || (i.pur && cardinal >= 2);
+    if (abx) {
+      const risky = i.r65 || i.rfev || i.rfreq || i.rcard;
+      let choice = "amoxicillin-clavulanate 또는 3세대 cephalosporin";
+      if (risky) choice = "fluoroquinolone(levofloxacin, moxifloxacin 등) 고려 — 65세 이상·FEV1 &lt;50%·잦은 악화·심장질환 위험인자";
+      if (i.rpseudo) choice += " · 녹농균 위험 → 항녹농균 항생제를 초기부터 고려";
+      tx.push(`<b>항생제 처방</b> (${i.vent ? "기계환기 필요" : cardinal===3 ? "주요 증상 3가지 모두" : "화농성 가래 포함 2가지"}): ${choice}. 기간 5–7일, 외래는 5일 이내 ${cite("copd",137)}`);
+    } else if (cardinal) {
+      tx.push(`항생제 기준 미충족 (호흡곤란·가래 양·화농성 가래 3가지 모두, 또는 화농성 가래 포함 2가지, 또는 기계환기 필요 시 처방) ${cite("copd",137)}`);
+    }
+    if (i.rfreq || i.rfev || i.vent) tx.push(`잦은 악화·중증 기류제한·기계환기 → 그람음성균·내성균 가능성, 가래 배양 시행 ${cite("copd",137)}`);
+    if (level === "moderate" || level === "severe" || (spo2 !== null && spo2 < 92))
+      tx.push(`산소: <b>SpO₂ 88–92%</b> 목표, 시작 30–60분 후 동맥혈가스로 CO₂ 축적 확인 ${cite("copd",138)}`);
+    if (level === "severe" || adm.length) tx.push(`입원이 필요한 중증 악화 → 폐색전증·심부정맥혈전증 예방 조치 ${cite("copd",138)}`);
+    if (level) out.plans.push({ title:"치료", list: tx });
+    if (level) out.notes.push(`비슷한 증상을 보이는 심부전, 폐렴, 폐색전증을 감별하세요. ${cite("copd",135,"그림 5-1")}`);
+    return out;
+  },
+
+  /* ---------- 천식: 단계별 약제 ---------- */
+  asthmaStep(step, track){
+    const T1 = {
+      1:"필요시 저용량 ICS-formoterol",
+      2:"필요시 저용량 ICS-formoterol",
+      3:"저용량 ICS-formoterol 유지-완화 병용 요법(MART)",
+      4:"중간용량 ICS-formoterol 유지-완화 병용 요법(MART)",
+      5:"전문가 의뢰 → 표현형 평가와 생물학적 제제(항 IgE, 항 IL-5/5R, 항 IL-4Rα, 항 TSLP) 고려"
+    };
+    const T2 = {
+      1:"SABA 사용 시마다 저용량 ICS 함께 사용",
+      2:"저용량 ICS 유지 + 필요시 SABA",
+      3:"저용량 ICS-LABA 유지 + 필요시 SABA",
+      4:"중간용량 ICS-LABA 유지 + 필요시 SABA",
+      5:"전문가 의뢰 → 표현형 평가와 생물학적 제제 고려"
+    };
+    const other = {
+      1:"",
+      2:"다른 치료: 설하면역치료, ICS를 쓸 수 없을 때 항류코트리엔제(신경정신 부작용, ICS보다 악화 위험 높음)",
+      3:"다른 치료: 중간용량 ICS, 저용량 ICS + 항류코트리엔제 또는 저용량 서방형 테오필린, 설하면역치료(알레르기 비염·집먼지진드기 감작·FEV1 &gt;70%)",
+      4:"다른 치료: LAMA 또는 항류코트리엔제 추가, 설하면역치료",
+      5:"다른 치료: 고용량 ICS-LABA, LAMA 추가, azithromycin 추가, 저용량 경구스테로이드(prednisolone ≤7.5 mg/일) 고려"
+    };
+    return { rx: (track === "2" ? T2 : T1)[step], other: other[step] };
+  },
+
+  asthmaInit(i){
+    const out = { verdicts:[], plans:[], flags:[], needs:[], notes:[] };
+    const map = { lt2m:1, ge2m:2, daily:3, dailyLow:4, severe:5 };
+    if (!i.symp) { out.needs.push("현재 증상 빈도를 고르면 시작 단계를 제시합니다."); return out; }
+    let step = map[i.symp];
+    if (step === 1 && i.risk) {
+      step = 2;
+      out.notes.push(`1단계는 "악화 관련 위험인자가 없는 경우"에 해당하므로, 위험인자가 있어 2단계로 시작합니다. ${cite("asthma",96,"표 4-4")}`);
+    }
+    const track = i.track || "1";
+    const s = this.asthmaStep(step, track);
+    out.verdicts.push({ cls: step>=4?"v-mid":"v-info", k:"시작 단계", v:`${step}단계`, d:`${track==="1"?"1안":"2안"} 트랙 ${cite("asthma",96,"표 4-4")}` });
+    let rx = s.rx;
+    if (step === 5) rx = track === "1"
+      ? "중간용량 ICS-formoterol MART + 급성 악화에 준한 치료(단기간 경구스테로이드 포함)"
+      : "고용량 ICS 또는 중간용량 ICS-LABA + 필요시 SABA + 급성 악화에 준한 치료(단기간 경구스테로이드 포함)";
+    out.plans.push({ title:"초기 조절제 치료", rx, why: cite("asthma",96,"표 4-4") });
+    if (track === "1") {
+      const dose = {
+        1:"budesonide-formoterol 200/6(160/4.5): 필요시 1회 흡입",
+        2:"budesonide-formoterol 200/6(160/4.5): 필요시 1회 흡입",
+        3:"200/6: 1회 흡입 하루 2회(또는 1회) + 필요시 1회",
+        4:"200/6: 2회 흡입 하루 2회 + 필요시 1회",
+        5:"200/6: 2회 흡입 하루 2회 + 필요시 1회"
+      }[step];
+      out.plans.push({ title:"용법 예시 (1안)", list:[`${dose} · 하루 최대 총 12회 ${cite("asthma",99,"표 4-6")}`] });
+      if (step === 2) out.notes.push(`국내 진료 현실에서 2단계에 필요시 ICS-formoterol을 고를 경우 순응도·경과 관찰과 천식 적정성 평가에 대한 영향을 충분히 고려하라고 지침에 명시되어 있습니다. ${cite("asthma",8)}`);
+    } else if (step >= 2) out.notes.push(`SABA를 완화제로 쓰는 경우 조절제 순응도를 반드시 확인해야 합니다. ${cite("asthma",96,"표 4-4")}`);
+    if (step === 1 && track === "2") out.notes.push(`SABA 단독 치료는 권고되지 않습니다. ${cite("asthma",99)}`);
+    out.plans.push({ title:"시작 전후 확인", list:[
+      `진단 근거, 증상 조절 정도, 폐기능을 포함한 위험 요인을 기록 ${cite("asthma",96)}`,
+      `흡입제를 정확히 쓸 수 있는지 확인하고 다음 방문 예약 ${cite("asthma",96)}`,
+      `2–3개월 후 치료 반응 검토, 3개월간 잘 조절되면 단계 내림 ${cite("asthma",96)}`
+    ]});
+    return out;
+  },
+
+  asthmaFU(i){
+    const out = { verdicts:[], plans:[], flags:[], needs:[], notes:[] };
+    const yes = ["q1","q2","q3","q4"].filter(k => i[k]).length;
+    if (!i.step && yes === 0 && num(i.months) === null && num(i.fev1) === null) {
+      out.needs.push("지난 4주 증상 항목과 현재 치료 단계를 넣으면 조절 정도와 단계 조정을 제시합니다.");
+      return out;
+    }
+    const ctrl = yes === 0 ? "ok" : yes <= 2 ? "partial" : "poor";
+    out.verdicts.push({
+      cls: ctrl==="ok"?"v-ok":ctrl==="partial"?"v-mid":"v-bad", k:"증상 조절 (지난 4주)",
+      v: ctrl==="ok"?"조절됨":ctrl==="partial"?"일부 조절됨":"조절되지 않음",
+      d:`4개 항목 중 ${yes}개 해당 ${cite("asthma",57,"표 3-8")}`
+    });
+    const fev1 = num(i.fev1), months = num(i.months), step = num(i.step), track = i.track || "1";
+    const riskList = [];
+    if (fev1 !== null && fev1 < 60) riskList.push("FEV1 &lt;60%");
+    if (i.sevEx) riskList.push("12개월 내 중증 악화");
+    if (i.icu) riskList.push("삽관·중환자실 기왕력");
+    if (i.smoke) riskList.push("흡연·항원 노출");
+    if (riskList.length) out.verdicts.push({cls:"v-mid",k:"향후 악화 위험",v:"위험인자 있음",d:`${riskList.join(", ")} ${cite("asthma",57)}`});
+
+    if (!step) { out.needs.push("현재 치료 단계를 고르면 단계 조정을 제시합니다."); }
+    else if (ctrl !== "ok") {
+      const pre = [];
+      if (!i.tech) pre.push("흡입기 사용법");
+      if (!i.adh) pre.push("순응도");
+      if (pre.length) {
+        out.plans.push({ title:"단계 올림 전에 먼저", rx:`${pre.join("·")} 확인과 교정`,
+          why:`2–3개월 조절제 치료에도 증상이 지속되면 단계를 올리기 전에 잘못된 흡입 방법, 낮은 순응도, 위험인자 노출 지속, 동반질환, 잘못된 진단을 먼저 확인 ${cite("asthma",99)}` });
+      }
+      if (step < 5) {
+        const nx = this.asthmaStep(step + 1, track);
+        out.plans.push({ title:`단계 올림: ${step} → ${step+1}단계${pre.length?" (위 확인 후)":""}`, rx: nx.rx,
+          why:`장기간 단계 올림은 치료적 시도로 2–3개월 뒤 반응 점검, 반응 없으면 이전 단계로 내리고 대안 또는 전문가 의뢰 ${cite("asthma",107)} ${cite("asthma",97,"그림 4-3")}${nx.other?`<br><small class="muted">${nx.other} ${cite("asthma",8)}</small>`:""}` });
+      } else {
+        const s5 = this.asthmaStep(5, track);
+        out.plans.push({ title:"5단계에서 조절 안 됨", rx:s5.rx, why:`${s5.other} ${cite("asthma",8)}` });
+      }
+      out.notes.push(`바이러스 감염·계절성 항원 노출 시에는 1–2주 단기간 ICS 증량도 선택지입니다. ${cite("asthma",107)}`);
+    } else {
+      if (months === null) out.needs.push("조절된 기간(개월)을 넣으면 단계 내림 여부를 판단합니다.");
+      else if (months < 3) out.plans.push({ title:"현재 단계 유지", rx:`${step}단계 유지`, why:`단계 내림은 적어도 3개월 이상 조절되고 폐기능이 안정적일 때 고려 ${cite("asthma",98,"표 4-5")}` });
+      else {
+        const down = {
+          5:"경구스테로이드를 쓰는 경우 고용량 ICS-LABA는 유지하면서 경구스테로이드부터 감량(2형 염증 중증 천식은 생물학적 제제 추가 고려). 생물학적 제제 사용 중이면 다른 조절제(특히 유지 경구스테로이드)를 먼저 중단한 뒤 ICS-LABA 감량 시도",
+          4: track==="1" ? "중간용량 ICS-formoterol MART → 저용량 ICS-formoterol MART로 감량" : "중간·고용량 ICS-LABA → ICS 50% 감량, LABA는 같은 용량 유지(LABA를 끊으면 조절이 잘 유지되지 않을 수 있음)",
+          3: track==="1" ? "저용량 ICS-formoterol 유지를 하루 1회로 줄이고 필요시 사용, 또는 필요시 ICS-formoterol 단독으로 단계 내림 고려" : "저용량 ICS-LABA → 하루 1회로 감량",
+          2: track==="1" ? "필요시 저용량 ICS-formoterol 유지" : "저용량 ICS 하루 1회로 감량, 또는 필요시 저용량 ICS-formoterol 단독으로 변경, 또는 SABA 사용 시마다 저용량 ICS 사용으로 변경. ICS 완전 중단은 권고하지 않음",
+          1: "현재 최저 단계 — ICS 완전 중단은 악화 위험 증가로 권고하지 않음"
+        }[step];
+        const caution = (riskList.length) ? " · 악화 위험인자(지난 1년 악화, 지속적 기류제한 등)가 있으면 면밀히 관찰할 수 있을 때만" : "";
+        out.plans.push({ title:"단계 내림 고려", rx: down, why:`대부분 3개월 간격으로 ICS 25–50% 감량이 안전. 호흡기 감염·여행·임신 여부를 고려해 시기 결정${caution} ${cite("asthma",98,"표 4-5")}` });
+      }
+      // 후향적 중증도 (p.58)
+      if (step <= 2) out.verdicts.push({cls:"v-info",k:"천식 중증도 (치료 단계 기준)",v:"경증 천식",d:`1–2단계로 잘 조절 ${cite("asthma",58)}`});
+      else if (step <= 4) out.verdicts.push({cls:"v-info",k:"천식 중증도 (치료 단계 기준)",v:"중등증 천식",d:`3–4단계로 잘 조절 ${cite("asthma",58)}`});
+      else out.verdicts.push({cls:"v-mid",k:"천식 중증도 (치료 단계 기준)",v:"중증 천식 가능",d:`조절 유지에 고용량 ICS-LABA가 필요하면 중증 천식 ${cite("asthma",58)}`});
+    }
+
+    // 전문가 의뢰 (표 4-8)
+    const ref = [];
+    if (step === 4 && ctrl !== "ok" && i.tech && i.adh) ref.push("4단계에서 흡입법·순응도가 좋은데도 조절 안 됨");
+    if (step === 5 && ctrl !== "ok") ref.push("5단계에서도 조절 안 됨");
+    if (i.ocs2) ref.push("경구스테로이드 연 2회 이상 필요");
+    if (i.icu) ref.push("치명적 천식 발작 기왕력");
+    if (i.food) ref.push("아나필락시스·음식물 알레르기");
+    if (ref.length) out.flags.push(`전문가 의뢰 기준 해당: ${ref.join(", ")} ${cite("asthma",110,"표 4-8")}`);
+    if (fev1 !== null && fev1 < 60) out.flags.push(`FEV1 &lt;60%는 증상과 관계없이 악화 위험인자입니다. ${cite("asthma",57)}`);
+    if (step) out.notes.push(`방문 주기: 치료 시작 1–3개월 후, 이후 3–12개월마다, 급성악화 후 1주 이내 ${cite("asthma",107)}`);
+    return out;
+  },
+
+  asthmaAE(i){
+    const out = { verdicts:[], plans:[], flags:[], needs:[], notes:[] };
+    const rr=num(i.rr), hr=num(i.hr), spo2=num(i.spo2), pef=num(i.pef);
+    const any = i.talk || rr!==null || hr!==null || spo2!==null || pef!==null || i.acc || i.agit || i.lt;
+    if (!any) { out.needs.push("말하기, 호흡수, 맥박, SpO₂, 최대호기유량 등을 넣으면 악화 중증도를 분류합니다."); return out; }
+    const sev = [];
+    if (i.talk === "words") sev.push("단어만 말함");
+    if (rr !== null && rr > 30) sev.push("호흡수 &gt;30");
+    if (hr !== null && hr > 120) sev.push("맥박 &gt;120");
+    if (spo2 !== null && spo2 < 90) sev.push("SpO₂ &lt;90%");
+    if (pef !== null && pef <= 50) sev.push("PEF ≤50%");
+    if (i.acc) sev.push("호흡보조근 사용");
+    if (i.agit) sev.push("불안·앞으로 구부림");
+    if (i.lt) {
+      out.verdicts.push({cls:"v-bad",k:"악화 중증도",v:"치명적 발작",d:`의식 장애 또는 호흡음 소실 ${cite("asthma",10)}`});
+      out.plans.push({ title:"즉시", rx:"응급 — 병원(응급의료시설)으로 전원", list:[
+        `전원 대기 중 SABA 흡입, 산소, ipratropium bromide, 전신스테로이드 ${cite("asthma",10)}`,
+        `병원에서는 중환자실 의뢰, 기관 삽관 고려 ${cite("asthma",11)}`]});
+      return out;
+    }
+    if (sev.length) {
+      out.verdicts.push({cls:"v-bad",k:"악화 중증도",v:"중증",d:`${sev.join(", ")} ${cite("asthma",10)}`});
+      out.plans.push({ title:"치료", rx:"병원(응급의료시설)으로 전원", list:[
+        `전원 대기 중 SABA 흡입, 산소, ipratropium bromide, 전신스테로이드 ${cite("asthma",10)}`,
+        `병원 치료: SABA + 속효성 항콜린제, SpO₂ 93–95%, 전신스테로이드, 정주 마그네슘·고용량 ICS 고려 ${cite("asthma",11)}`]});
+    } else {
+      out.verdicts.push({cls:"v-mid",k:"악화 중증도",v:"경증 ~ 중등증",d:`중증 소견 없음 ${cite("asthma",10)}`});
+      const missing = [];
+      if (!i.talk) missing.push("말하기"); if (rr===null) missing.push("호흡수"); if (hr===null) missing.push("맥박"); if (spo2===null) missing.push("SpO₂"); if (pef===null) missing.push("PEF");
+      if (missing.length) out.needs.push(`중증 소견 확인을 위해 남은 항목: ${missing.join(", ")}`);
+      out.plans.push({ title:"치료 (1차 의료기관)", list:[
+        `SABA: 1시간 동안 20분 간격으로 4–10회 ${cite("asthma",10)}`,
+        `전신스테로이드: prednisolone 1 mg/kg (최대 50 mg) ${cite("asthma",10)}`,
+        `산소: SpO₂ 93–95% 유지 ${cite("asthma",10)}`,
+        `악화되면 응급의료시설로 전원 ${cite("asthma",10)}`]});
+    }
+    out.plans.push({ title:"호전 기준과 귀가", list:[
+      `호전: SABA 없이 증상 안정, PEF 60–80%, SpO₂(실내공기) >94% ${cite("asthma",10)}`,
+      `귀가 시: 조절제 새로 시작 또는 증량, 흡입기 사용 교육, 스테로이드 5–7일 유지, 2–7일 이내 재방문 ${cite("asthma",10)}`]});
+    return out;
+  },
+
+  /* ================= 병원획득 폐렴 (2023 지침) ================= */
+  hap(i){
+    const out = { verdicts:[], plans:[], flags:[], needs:[], notes:[] };
+    if (!i.type) { out.needs.push("HAP인지 VAP인지 고르면 지침 권고를 보여줍니다."); return out; }
+    const vap = i.type === "vap";
+    const risks = [];
+    if (i.shock) risks.push("패혈성 쇼크");
+    if (i.iv90) risks.push("90일 내 정주 항생제");
+    if (i.los5) risks.push("5일 이상 입원 후 발생");
+    if (vap && i.ards) risks.push("선행 ARDS");
+    if (vap && i.rrt) risks.push("선행 신대체요법");
+    if (i.unit) risks.push("내성률 높은 병동");
+    const high = risks.length > 0;
+    out.verdicts.push({ cls:"v-info", k:"유형", v: vap ? "VAP" : "HAP", d: vap ? "기도삽관 48시간 이후 발생" : "입원 48시간 이후 발생" });
+    out.verdicts.push(high
+      ? { cls:"v-bad", k:"다제내성 · 사망 위험", v:"높음", d:`${risks.join(", ")} ${cite("hap",11)}` }
+      : { cls:"v-ok", k:"다제내성 · 사망 위험", v:"표시된 위험인자 없음", d: cite("hap",10) });
+
+    const stage = i.stage || "empiric";
+    if (stage === "empiric") {
+      out.plans.push({ title:"경험적 항생제", rx: high ? "항녹농균 β-lactam + fluoroquinolone 병합" : "항녹농균 β-lactam (piperacillin/tazobactam 또는 cefepime)",
+        why: high
+          ? `다제내성·사망 위험이 높으면 β-lactam에 fluoroquinolone 병합 가능 (조건부 권고, 중등도) ${cite("hap",10,"KQ5")}. piperacillin/tazobactam과 cefepime 중 특정 약제 권고는 보류 ${cite("hap",7,"KQ4")}`
+          : `piperacillin/tazobactam과 cefepime 중 특정 약제 권고는 보류 ${cite("hap",7,"KQ4")}. 위험이 낮으면 경험적 병합요법은 필요 없다는 데 위원회 동의 ${cite("hap",10)}` });
+      const l = [
+        `경험적 항생제 선정 시 혐기성균을 고려한 약제 선택은 권고하지 않음 (조건부 반대) ${cite("hap",12,"KQ6")}`,
+        `병원균 확인을 위한 비정형 폐렴 PCR은 권고하지 않음 (조건부 반대) ${cite("hap",6,"KQ3")}`,
+        `치료 시작 여부를 procalcitonin으로 정하는 것은 권고하지 않음 (조건부 반대) ${cite("hap",4,"KQ2")}`
+      ];
+      if (vap) l.unshift(`병원균 확인을 위한 일상적 침습적 검사(BAL·PSB) 정량배양은 권고하지 않음 (조건부 반대) ${cite("hap",2,"KQ1")}`);
+      out.plans.push({ title:"진단 · 선택 시 참고", list:l });
+      out.notes.push(`이 지침에는 MRSA 경험적 치료에 대한 별도 권고가 없습니다. 유럽 지침의 고위험군 정의에는 MRSA도 대상균으로 포함됩니다. ${cite("hap","10–11")}`);
+      out.notes.push(`국내 다기관 자료(2019): 원인균은 A. baumannii 28.8%, P. aeruginosa 16.2%, K. pneumoniae 15.5%, S. aureus 12.8% 순, 다제내성균 69.0% ${cite("hap",42,"표 16")}`);
+    }
+
+    if (i.org) {
+      const dl = [];
+      if (i.org === "pa") dl.push(`<b>녹농균</b>: 원인균으로 확인되면 병합요법은 권고하지 않음 (조건부 반대, 중등도) → 감수성 있는 단일 약제 ${cite("hap",13,"KQ7")}`);
+      if (i.org === "cr") dl.push(vap
+        ? `<b>카바페넴 내성 그람음성균 VAP</b>: 콜리스틴 전신요법에 흡입 콜리스틴 추가 가능 (조건부 권고, 낮음) ${cite("hap",15,"KQ8")}`
+        : `흡입 콜리스틴 추가 권고(KQ8)는 VAP를 대상으로 한 것입니다 ${cite("hap",15)}`);
+      if (i.org === "mrsa") dl.push(`MRSA 치료 약제에 대한 별도 권고는 이 지침에 없습니다. 감수성 결과에 따라 선택합니다.`);
+      dl.push(`<b>단계적 축소</b> (조건부 권고, 중등도): ① 미생물 결과에 따른 범위 축소 ② 하나 이상의 항생제 중단 ③ 임상 징후 호전 시 투여 기간 축소 ${cite("hap",20,"KQ10")}`);
+      if (high && stage !== "empiric") dl.push(`경험적 병합요법을 시작했다면 결과에 따른 단계적 축소가 뒤따라야 함 ${cite("hap",11)}`);
+      out.plans.push({ title:"원인균 확인 후", list: dl });
+    } else if (stage === "culture") out.needs.push("확인된 원인균을 고르면 원인균별 권고를 보여줍니다.");
+
+    if (stage === "duration" || i.resp || i.days) {
+      const nf = i.org === "pa" || i.org === "ab";
+      const indiv = nf || i.org === "cr" || i.org === "mrsa" || i.inapp || i.immuno;
+      const days = num(i.days);
+      const dl = [];
+      if (i.resp === "good") {
+        dl.push(`임상 반응이 좋으면 항생제 기간을 <b>7–8일</b>로 단축 가능 (조건부 권고, 중등도) ${cite("hap",18,"KQ9")}${days !== null ? ` — 현재 ${days}일째` : ""}`);
+        if (nf && vap) dl.push(`포도당 비발효 그람음성균(녹농균·Acinetobacter) VAP는 단기 치료 시 재발 증가 가능성이 있어 주의 ${cite("hap",19,"표 8")}`);
+      } else if (i.resp === "poor") {
+        dl.push(`7–8일 단축 권고는 치료 반응이 좋은 경우에 해당합니다. 원인균·감수성과 다른 감염원을 재평가하세요 ${cite("hap",18)}`);
+      } else out.needs.push("치료 반응을 고르면 기간 권고를 보여줍니다.");
+      if (indiv) dl.push(`기간 개별화가 필요한 경우(비발효 그람음성균, CRE·MRSA 등 내성균, 초기 부적절 치료, 면역저하)에는 임상 기준과 함께 procalcitonin을 참고해 중단 결정 가능 (조건부 권고) ${cite("hap","22–23","KQ11")}`);
+      out.plans.push({ title:"치료 기간", list: dl });
+    }
+    return out;
+  },
+
+  /* ================= 결핵 (5판, 2024) ================= */
+  tbDoses(wt){
+    if (wt === null) return null;
+    const band3 = wt < 50 ? 0 : wt <= 70 ? 1 : 2;
+    const fdc = wt < 30 ? null : wt <= 37 ? 2 : wt <= 54 ? 3 : wt <= 70 ? 4 : 5;
+    return {
+      H: `isoniazid ${Math.min(300, Math.round(wt*5/50)*50)} mg (5 mg/kg, 최대 300 mg)`,
+      R: `rifampin ${wt < 50 ? 450 : 600} mg`,
+      E: `ethambutol ${[800,1200,1600][band3]} mg`,
+      Z: `pyrazinamide ${[1000,1500,2000][band3]} mg`,
+      fdc
+    };
+  },
+  tbRx(i){
+    const out = { verdicts:[], plans:[], flags:[], needs:[], notes:[] };
+    if (!i.dst) { out.needs.push("감수성 상태를 고르면 처방을 제시합니다."); return out; }
+    const wt = num(i.wt), age = num(i.age), d = this.tbDoses(wt);
+    const names = { presumed:"감수성결핵 (추정)", confirmed:"감수성결핵 (확인)", hr:"이소니아지드 단독내성", mdr_fqs:"다제내성 · 퀴놀론 감수성/미확인", mdr_fqr:"다제내성 · 퀴놀론 내성 (pre-XDR)" };
+    out.verdicts.push({ cls: i.dst.startsWith("mdr") ? "v-bad" : i.dst === "hr" ? "v-mid" : "v-info", k:"분류", v:names[i.dst], d: cite("tb",79,"표 7") });
+
+    if (i.dst === "presumed" || i.dst === "confirmed") {
+      const conf = i.dst === "confirmed";
+      let rx = conf ? "2HRZ / 4HR" : "2HRZE / 4HRE";
+      if (i.noZ) rx = conf ? "9HR (HR 9개월)" : "9HRE (HRE 9개월)";
+      out.plans.push({ title:"표준 처방 (매일 복용)", rx,
+        why: `${conf ? "치료 시작 시 H·R 감수성이 확인되면 3제 시작 가능" : "감수성 결과 전에는 4제로 시작하고, H·R 감수성이 확인되면 에탐부톨 중단. 결과가 없거나 균음성이면 에탐부톨을 끝까지 사용"}${i.noZ ? ". 피라진아미드를 못 쓰면 9개월" : ""} ${cite("tb",44,"표 4")}. 국내는 전 기간 매일 복용 권고 ${cite("tb",44)}` });
+      if (d) {
+        const l = [`${d.H} · ${d.R} · ${d.E} · ${d.Z} ${cite("tb",35,"표 1")}`];
+        if (d.fdc && !i.noZ) l.push(`4제 고정용량복합제(H75/R150/E275/Z400) ${d.fdc}정 ${cite("tb",39,"표 2")}`);
+        l.push(`몸무게는 매달 재서 용량 조정 ${cite("tb",49)}`);
+        out.plans.push({ title:`용량 (체중 ${wt} kg)`, list:l });
+      } else out.needs.push("체중을 넣으면 약제별 용량과 복합제 정 수를 계산합니다.");
+      if (i.cav && i.cx2) out.flags.push(`공동 + 2개월 배양 양성 → 유지치료기 연장 고려 (기간은 개별 판단) (IIB) ${cite("tb",45)}`);
+      else if (i.cx2) out.flags.push(`2개월 배양 양성 → 복약 순응도, 광범위 공동, 동반질환, 약제내성 여부 확인 ${cite("tb",50)}`);
+      out.plans.push({ title:"추적", list:[
+        `균양성 폐결핵: 도말·배양이 2회 연속 음성일 때까지 매달 객담 검사, 치료 종결 시 한 번 더 ${cite("tb",49)}`,
+        `기저: 일반혈액·간기능·신기능 검사, 에탐부톨 사용 시 시력·색각 확인 ${cite("tb",47,"표 5")}`,
+        `흉부X선 단독으로 치료 반응을 평가하지 않음 (ID) ${cite("tb",50)}`]});
+      out.notes.push(`리파펜틴 기반 4개월 단기요법(2HPMZ/2HPM)은 국내 미도입·안전성 우려로 현재 수용하기 어렵다고 명시 ${cite("tb",46)}`);
+    }
+
+    if (i.dst === "hr") {
+      out.plans.push({ title:"이소니아지드 단독내성 처방", rx:"R + E + Z + 레보플록사신 6개월",
+        why:`내성 확인 시점부터 6개월(레보플록사신 투여 기간 기준) (IIA). 공동이 없고 배균량이 적으면 피라진아미드를 3개월 이내로 단축 가능 (IIB) ${cite("tb",93)}` });
+      out.plans.push({ title:"함께", list:[
+        `리팜핀과 상호작용 때문에 목시플록사신보다 레보플록사신 우선 ${cite("tb",93)}`,
+        `퀴놀론·피라진아미드 동반 내성과 리팜핀 추가 내성을 신속히 확인 ${cite("tb",93)}`]});
+      if (d) out.plans.push({ title:`1차 약제 용량 (체중 ${wt} kg)`, list:[`${d.R} · ${d.E} · ${d.Z} ${cite("tb",35,"표 1")}`] });
+    }
+
+    if (i.dst === "mdr_fqs" || i.dst === "mdr_fqr") {
+      const fqr = i.dst === "mdr_fqr";
+      const exclB = [];
+      if (age !== null && age < 14) exclB.push("14세 미만");
+      if (i.preg) exclB.push("임신·수유");
+      if (i.cns) exclB.push("중추신경계·골관절·파종성 결핵");
+      const exclM = [];
+      if (age !== null && age < 19) exclM.push("19세 미만");
+      if (i.preg) exclM.push("임신·수유");
+      if (i.cns) exclM.push("폐외 결핵(폐결핵만 대상)");
+      const bName = fqr ? "6개월 BPaL" : "6개월 BPaLM";
+      const opts = [];
+      opts.push(`<b>${bName}</b>: bedaquiline 400 mg 매일 2주 → 200 mg 주 3회, pretomanid 200 mg, linezolid 600 mg${fqr ? "" : ", moxifloxacin 400 mg"} (총 26주) ${cite("tb", fqr ? 113 : 105, fqr ? "표 12" : "표 9")}${fqr ? "" : " " + cite("tb",106)}${exclB.length ? `<br><u>대상 아님: ${exclB.join(", ")}</u> ${cite("tb", fqr ? 112 : 105)}` : ""}`);
+      if (!fqr) {
+        let mdrEnd = `<b>9개월 MDR-END</b>: levofloxacin ${wt !== null ? (wt <= 50 ? "750" : "1,000") + " mg" : "750 mg(≤50 kg)/1,000 mg"}, delamanid 100 mg 하루 2회, linezolid 600 mg 2개월 → 300 mg, pyrazinamide ${wt !== null ? [1000,1500,2000][wt < 50 ? 0 : wt <= 70 ? 1 : 2] + " mg" : "체중별"} (총 40주, 배양 음전이 3–6개월이면 52주) ${cite("tb",109,"표 10")}`;
+        if (exclM.length) mdrEnd += `<br><u>대상 아님: ${exclM.join(", ")}</u> ${cite("tb",108)}`;
+        opts.push(mdrEnd);
+      }
+      opts.push(`18–20개월 장기요법: 위 단기요법에 적합하지 않을 때 ${cite("tb", fqr ? 111 : 103)}`);
+      out.plans.push({ title: fqr ? "퀴놀론 내성 다제내성결핵 (IIA)" : "퀴놀론 감수성 다제내성결핵 (IA)", rx: fqr ? "6개월 BPaL 우선" : "6개월 BPaLM 또는 9개월 MDR-END (우선순위 없음)",
+        list: opts, why: fqr ? cite("tb",111) : `과거 치료력, 감수성 결과, 병소 특성, 부작용, 상호작용을 종합해 선택 ${cite("tb",104)}` });
+      out.flags.push(`다제내성결핵 치료는 경험 많은 전문가에게 의뢰 권고 (IIIA) ${cite("tb",97)}`);
+      out.notes.push(`9개월 베다퀼린 포함 단기요법은 국내 기저 내성률·부작용 때문에 표준 치료로 권고하지 않음 (구성 약제 전체 내성이 배제되면 사용 가능) ${cite("tb",110)}`);
+    }
+    if (i.preg) out.flags.push(`임신·수유 중 결핵 치료는 해당 단원 참고 ${cite("tb",145)}`);
+    if (i.liver) out.flags.push(`간질환 환자의 결핵 치료는 해당 단원 참고 ${cite("tb",154)}`);
+    if (i.renal) out.flags.push(`신부전 환자는 에탐부톨·피라진아미드 용량 조절 필요, 해당 단원 참고 ${cite("tb",159)}`);
+    if (i.hiv) out.flags.push(`HIV 감염인 결핵 치료(리파부틴 등)는 해당 단원 참고 ${cite("tb",165)}`);
+    return out;
+  },
+
+  tbAE(i){
+    const out = { verdicts:[], plans:[], flags:[], needs:[], notes:[] };
+    if (!i.kind) { out.needs.push("부작용 종류를 고르면 대처 방법을 보여줍니다."); return out; }
+    if (i.kind === "liver") {
+      const x = num(i.altx);
+      if (x === null) { out.needs.push("ALT가 정상 상한치의 몇 배인지 넣어주세요 (AST보다 ALT 기준)."); return out; }
+      const stop = x >= 5 || (i.hepSx && x >= 3);
+      out.verdicts.push(stop
+        ? { cls:"v-bad", k:"간독성", v:"즉시 중단", d:`ALT ${x}배${i.hepSx ? " + 간염 증상" : ""} (≥5배, 또는 증상 + ≥3배) ${cite("tb",59)}` }
+        : { cls:"v-mid", k:"간독성", v:"유지하며 관찰", d:`무증상이고 5배 미만 ${cite("tb",61)}` });
+      if (stop) {
+        out.plans.push({ title:"중단 후", list:[
+          `간독성 의심 약제(H·R·Z) 즉시 중단 (IIIA) ${cite("tb",59)}`,
+          `A·B·C형 간염 검사, 다른 간독성 약물, 음주, 한약 복용 확인 ${cite("tb",61)}`,
+          i.sevTB ? `중증 결핵·재투여 기간이 길면 간독성이 문제되지 않는 3가지 이상(에탐부톨, 시클로세린, 퀴놀론, 아미노글리코시드 등)을 투여하며 재투여 ${cite("tb",61)}` : `중증 결핵이면 간독성 없는 3제 이상을 쓰면서 재투여 가능 ${cite("tb",61)}`]});
+        out.plans.push({ title:"재투여", rx: i.baseLiver ? "ALT가 거의 정상이 된 후 시작" : "ALT가 정상 상한치 2배 이하로 내려오면 시작", list:[
+          `한 가지씩: <b>리팜핀 → 이소니아지드</b> 순. 증상 재발이나 ALT 상승 시 마지막에 추가한 약 중단 ${cite("tb","61–62")}`,
+          `1주마다 하나씩 추가하며 간기능 검사 (입원 환자는 3일 간격 가능) ${cite("tb",62)}`,
+          `저용량부터 증량 (이소니아지드 100 → 200 → 300 mg), 간독성이 심하지 않았으면 처음부터 300 mg 가능 ${cite("tb",62)}`,
+          `초치료에서 간독성이 심했으면 피라진아미드는 재투여하지 않고 나머지 3제로 9개월 ${cite("tb",62)}`]});
+      } else {
+        out.plans.push({ title:"관찰", list:[`항결핵제를 그대로 쓰며 임상 소견과 간효소 변화를 관찰. 1차 약제 치료자의 약 20%에서 무증상 일시 상승 후 대부분 저절로 회복 ${cite("tb",61)}`,
+          `증상이 생기면 즉시 복용을 멈추고 연락하도록 교육 ${cite("tb",61)}`]});
+      }
+    }
+    if (i.kind === "rash") {
+      const s = i.rashSev;
+      if (!s) { out.needs.push("발진 양상을 골라주세요."); return out; }
+      if (s === "mild") out.plans.push({ title:"국소 발진", rx:"항결핵제 유지 + 항히스타민제", why: cite("tb",62) });
+      if (s === "severe") out.plans.push({ title:"심한 발진·가려움", rx:"항결핵제 중단, 항히스타민제 ± 스테로이드", list:[
+        `호전되면 2–3일 간격으로 한 가지씩 재투여: <b>리팜핀 → 이소니아지드 → 피라진아미드</b>, 재발하면 마지막 약 중단 ${cite("tb",63)}`,
+        `중단이 어려운 중증 결핵은 그동안 다른 3가지 항결핵제를 일시 투여 ${cite("tb","62–63")}`,
+        `자반·점상출혈이 동반되면 혈소판 확인 (리팜핀) ${cite("tb",62)}`]});
+      if (s === "sjs") { out.verdicts.push({ cls:"v-bad", k:"피부 부작용", v:"SJS 의심", d: cite("tb",62) });
+        out.plans.push({ title:"즉시", rx:"모든 약제 즉시 중단", why:`아나필락시스·SJS를 일으킨 약은 재투여하지 않음 ${cite("tb",62)}` }); }
+    }
+    if (i.kind === "plt") {
+      out.verdicts.push({ cls:"v-bad", k:"혈소판 감소", v:"리팜핀 중단", d: cite("tb",59) });
+      out.plans.push({ title:"대처", list:[`리팜핀 과민반응 가능성이 가장 크므로 중단, 정상화될 때까지 주기적으로 혈소판 확인 (IIIA) ${cite("tb",59)}`,
+        `정상으로 회복되어도 <b>리팜핀 재투여 금지</b> ${cite("tb",62)}`]});
+    }
+    if (i.kind === "joint") {
+      if (i.gout) out.plans.push({ title:"통풍", rx:"피라진아미드 중단", why: cite("tb",59) });
+      else out.plans.push({ title:"관절통 · 무증상 요산 상승", rx:"피라진아미드 유지", list:[
+        `관절통은 비스테로이드 소염제로 조절하며 유지 (IIIA) ${cite("tb",59)}`,
+        `무증상 고요산혈증은 요산 저하제 없이 유지 ${cite("tb",38)}`]});
+    }
+    if (i.kind === "eye") {
+      out.verdicts.push({ cls:"v-bad", k:"시신경병증 의심", v:"에탐부톨 중단", d: cite("tb",38) });
+      out.plans.push({ title:"대처", list:[`조기에 중단하면 대개 가역적이나 진행되면 영구 실명 가능. 안과 검사 시행 ${cite("tb","38–39")}`,
+        `고용량(25 mg/kg)·신기능 저하에서 위험 증가. H·R 감수성이 확인되면 에탐부톨 중단 ${cite("tb","38–39")}`]});
+    }
+    if (i.kind === "gi") out.plans.push({ title:"위장장애", list:[
+      `오심·구토·식욕저하가 심하거나 지속되면 간기능 검사 먼저 ${cite("tb",60)}`,
+      `간독성과 무관하면 약은 유지: 식후 30분 또는 취침 전 복용, 아침·저녁 분복(같은 성분은 동시), 위장약 병용 ${cite("tb",60)}`]});
+    return out;
+  },
+
+  tbInt(i){
+    const out = { verdicts:[], plans:[], flags:[], needs:[], notes:[] };
+    const gap = num(i.gap), pct = num(i.pct);
+    if (!i.phase || gap === null) { out.needs.push("중단 시점과 중단 기간(일)을 넣어주세요."); return out; }
+    let rx = "", why = "";
+    if (i.phase === "intensive") {
+      if (gap < 14) { rx = "계속 투여, 집중치료기 용량을 모두 채운 뒤 유지기로"; why = "집중치료기 중 14일 미만 중단"; }
+      else { rx = "처음부터 다시 시작"; why = "집중치료기 중 14일 이상 중단"; }
+    } else {
+      if (pct === null) { out.needs.push("유지기 총 용량 중 몇 %를 복용했는지 넣어주세요."); return out; }
+      if (pct < 80) {
+        if (gap < 60) { rx = "유지기를 연장해 남은 용량을 모두 복용"; why = "유지기 80% 미만 복용, 중단 2개월 미만"; }
+        else { rx = "처음부터 다시 시작"; why = "유지기 80% 미만 복용, 중단 2개월 이상"; }
+      } else {
+        if (!i.smear) { out.needs.push("치료 시작 시 객담 도말 결과를 골라주세요."); return out; }
+        if (i.smear === "neg") { rx = "치료 종결 가능"; why = "유지기 80% 이상 복용, 시작 시 도말 음성"; }
+        else { rx = "유지기의 남은 용량을 모두 복용 후 종결"; why = "유지기 80% 이상 복용, 시작 시 도말 양성"; }
+      }
+    }
+    out.plans.push({ title:"재개 방법", rx, why:`${why} ${cite("tb","51–52")}` });
+    out.flags.push(`재개 시 객담 배양, 신속감수성검사, 통상감수성검사를 반드시 시행 (획득 내성 위험) ${cite("tb",52)}`);
+    out.notes.push(`근거가 부족해 환자별로 개별화해야 하며, 미국흉부학회 안을 수정 적용한 기준입니다 ${cite("tb",51)}`);
+    return out;
+  },
+
+  ltbi(i){
+    const out = { verdicts:[], plans:[], flags:[], needs:[], notes:[] };
+    if (!i.activeOut) out.flags.push(`치료 결정 전에 반드시 활동성 결핵을 배제해야 합니다 ${cite("tb",334)}`);
+    const wt = num(i.wt);
+    const rDose = wt === null ? "10 mg/kg (450 mg &lt;50 kg / 600 mg ≥50 kg)" : `${wt < 50 ? 450 : 600} mg`;
+    const hDose = wt === null ? "5 mg/kg (최대 300 mg)" : `${Math.min(300, Math.round(wt*5/50)*50)} mg`;
+    const R4 = `<b>4R</b>: rifampin ${rDose} 매일 공복, 4개월(120회)`;
+    const HR3 = `<b>3HR</b>: isoniazid ${hDose} + rifampin ${rDose} 매일 공복, 3개월(90회)`;
+    const H9 = `<b>9H</b>: isoniazid ${hDose} 매일, 9개월(270회) — 완료 어려우면 6H(180회) 고려(효과 낮을 수 있음)`;
+    if (i.index === "mdr") {
+      out.verdicts.push({ cls:"v-bad", k:"전염원", v:"다제내성결핵", d: cite("tb",342) });
+      out.plans.push({ title:"치료", rx:"전문가 의뢰", why:`무작위 연구가 없어 다제내성 접촉자의 잠복결핵은 전문가 의뢰가 바람직하며, 치료 여부와 관계없이 최소 2년간 발병 감시 ${cite("tb",342)}` });
+      return out;
+    }
+    let main, why;
+    if (i.index === "hmono") { main = [R4]; why = `이소니아지드 단독내성 접촉자는 4R ${cite("tb",343)}`; }
+    else if (i.index === "rmono") { main = [H9]; why = `리팜핀 단독내성 접촉자는 9H ${cite("tb",343)}`; }
+    else if (i.ddi) { main = [H9]; why = `리팜핀 상호작용이 우려되면 9H 등을 선택적으로 고려 ${cite("tb","337–338")}`; }
+    else { main = [R4, HR3]; why = `리팜핀 포함 단기요법(4R: IA, 3HR: IIA)을 우선 권고, 9H(IB)는 선택적 ${cite("tb",334)} ${cite("tb","337–338")}`; }
+    out.plans.push({ title:"권고 요법", list: main.map(x => `${x} ${cite("tb",338,"표 35")}`), why });
+    if (i.liverRisk) out.notes.push(`간독성 위험군: 4R이 간독성이 가장 적음. 기저 간기능을 보고 위험·이득을 따져 결정하고 적극 모니터링 ${cite("tb",343)}`);
+    if (i.preg) out.flags.push(`임신 중에는 일반적으로 권고하지 않으나 고위험(HIV, 최근 접촉, 면역저하)이면 미루지 않음. 리팜핀 4개월 가능, 이소니아지드 시 피리독신과 매달 방문 ${cite("tb",341)}`);
+    if (i.old) out.notes.push(`65세 이상이라는 이유만으로 치료를 배제하지 않는 추세 (국내 연구에서 간독성 차이 없음) ${cite("tb",343)}`);
+    out.plans.push({ title:"모니터링 · 완료", list:[
+      `기저: 일반혈액, AST/ALT, 빌리루빈, B·C형 간염 (HIV 위험 시 HIV, 가임 여성 임신 확인) ${cite("tb",339)}`,
+      `첫 추적 방문 때 간기능·빌리루빈 (리파마이신이면 일반혈액도), 간질환 위험이 있으면 매달 ${cite("tb",339)}`,
+      `중단 기준: 무증상 AST/ALT &gt;5배, 증상 있으면 &gt;3배 ${cite("tb",340)}`,
+      `완료: 4R은 6개월 안에, 3HR은 4개월 안에, 9H는 12개월 안에 80% 이상 복용. 완료 후 TST·IGRA로 효과 확인하지 않음 ${cite("tb",340)}`]});
+    out.notes.push(`리파펜틴 요법(3HP, 1HP)은 국내 미도입 ${cite("tb","336–337")}`);
+    return out;
+  },
+
+  /* ================= ILD (2023 개정) ================= */
+  ila(i){
+    const out = { verdicts:[], plans:[], flags:[], needs:[], notes:[] };
+    const anyInput = i.incidental || i.ext5 || i.screen || i.exOnly || i.sub || i.sig;
+    if (!anyInput) { out.needs.push("발견 경위와 CT 소견을 넣으면 ILA 해당 여부와 추적 계획을 보여줍니다."); return out; }
+    if (i.screen) {
+      out.verdicts.push({ cls:"v-mid", k:"분류", v:"ILA가 아님", d:`고위험군 선별검사에서 발견된 이상은 무증상·전임상 ILD로 구분 ${cite("ild",52)} ${cite("ild",53,"표 1")}` });
+      out.plans.push({ title:"다음", rx:"ILD에 준해 평가", why: cite("ild",57) });
+      return out;
+    }
+    if (!i.incidental) out.needs.push("ILA는 ILD를 진단·의심한 적 없는 사람에서 다른 목적의 CT로 우연히 발견된 경우입니다.");
+    if (i.exOnly) {
+      out.verdicts.push({ cls:"v-info", k:"분류", v:"ILA에 해당하지 않는 소견", d: cite("ild",53,"표 1") });
+      return out;
+    }
+    if (i.incidental && !i.ext5) out.verdicts.push({ cls:"v-info", k:"분류", v:"ILA 정의 미충족", d:`어느 영역이든 비중력성 이상이 5% 이상이어야 함 ${cite("ild",52)}` });
+    const isILA = i.incidental && i.ext5;
+    if (isILA) {
+      const subName = { nonsub:"비흉막하 ILA", subnf:"흉막하 비섬유성 ILA", subf:"흉막하 섬유성 ILA" }[i.sub] || "ILA (세부 분류 미정)";
+      out.verdicts.push({ cls: i.sub === "subf" ? "v-bad" : "v-mid", k:"분류", v: subName, d: cite("ild",53,"표 1") });
+      if (!i.sub) out.needs.push("세부 분류(비흉막하 / 흉막하 비섬유성 / 흉막하 섬유성)를 고르면 진행 위험을 판단합니다.");
+    }
+    const clin = [];
+    if (i.smk) clin.push("흡연·흡입 노출"); if (i.drug) clin.push("항암·면역항암제"); if (i.rt) clin.push("방사선치료"); if (i.surg) clin.push("흉부수술"); if (i.pftLow) clin.push("경계 폐기능");
+    const img = [];
+    if (i.sub === "subf") img.push(i.pat === "hc" ? "UIP 패턴(벌집모양)" : i.pat === "nohc" ? "probable UIP 패턴" : "섬유성");
+    if (i.sub === "subnf") img.push("기저·말초 우세 비섬유성 가능");
+    const highRisk = clin.length || img.length;
+    if (isILA) out.verdicts.push(highRisk
+      ? { cls:"v-bad", k:"진행 위험", v:"위험인자 있음", d:`${[...clin, ...img].join(", ")} ${cite("ild",57,"표 3")}` }
+      : { cls:"v-ok", k:"진행 위험", v:"표시된 위험인자 없음", d: cite("ild",57,"표 3") });
+
+    if (i.sig) {
+      out.plans.push({ title:"다음", rx:"호흡기 전문가 의뢰 → ILD 표준 진료(다학제 진단 포함)", why:`ILD에 준하는 증상, 폐기능 이상, 광범위 병변이 있으면 ${cite("ild",57)}` });
+    } else if (isILA) {
+      out.plans.push({ title:"평가 · 추적", rx: highRisk ? "폐기능 3–12개월, 흉부 CT 12–24개월 (위험인자 있어 조기 추적 고려)" : "폐기능 3–12개월, 흉부 CT 12–24개월", list:[
+        `유발 요인 평가: 흡연, 결체조직질환 등 전신질환, 흡입 노출, 약물 독성, 반복 흡인 ${cite("ild",57)}`,
+        `ILD가 배제되면 진행 위험에 따라 추적. 영상 진행은 사망률 증가와 연관 ${cite("ild",57)}`]});
+    }
+    if (!i.thin) out.flags.push(`처음 검사가 불충분하면(예: 복부 CT) 세절편(&lt;1.5 mm) 흉부 CT, 필요시 복와위·호기 촬영 ${cite("ild",55,"표 2")}`);
+    if (i.drug || i.rt || i.surg) out.flags.push(`ILA는 면역항암제 폐렴, 방사선 폐렴, 전신 항암치료의 불량 예후인자이고 폐암 수술 후 폐 합병증 위험을 높이며 섬유성 ILA에서 더 높음 → 치료 전 면밀한 평가와 합병증 모니터 ${cite("ild",56)}`);
+    out.notes.push(`평가·모니터 권고는 근거가 많지 않아 Fleischner Society 전문가 의견을 바탕으로 기술됨 ${cite("ild",57)}`);
+    return out;
+  },
+
+  ipf(i){
+    const out = { verdicts:[], plans:[], flags:[], needs:[], notes:[] };
+    if (i.cause) {
+      out.verdicts.push({ cls:"v-info", k:"진단 흐름", v:"원인 확인 가능한 ILD", d: cite("ild",90,"그림 6") });
+      out.plans.push({ title:"다음", rx:"해당 원인 ILD로 평가 (IPF 경로 아님)", why: cite("ild",90,"그림 6") });
+      return out;
+    }
+    if (!i.ct) { out.needs.push("HRCT 양상을 고르면 진단 분류를 보여줍니다."); return out; }
+    const T = {
+      uip:  { uip:"IPF", prob:"IPF", none:"IPF", alt:"Non-IPF" },
+      prob: { uip:"IPF", prob:"IPF", none:"Likely", alt:"Non-IPF" },
+      ind:  { uip:"IPF", prob:"Likely", none:"Indeterminate", alt:"Non-IPF" },
+      alt:  { uip:"Likely", prob:"Indeterminate", none:"Non-IPF", alt:"Non-IPF" }
+    };
+    const hx = i.hx || "none";
+    const r = T[i.ct][hx];
+    const likelyMet = [];
+    if (i.tb) likelyMet.push("견인성 기관지확장"); if (i.ret70) likelyMet.push("망상음영 >30% + 70세 이상"); if (i.bal) likelyMet.push("BAL 세포 증가 없음"); if (i.mdd) likelyMet.push("다학제 확신");
+    const map = {
+      IPF: { cls:"v-bad", v:"IPF", d:"" },
+      Likely: likelyMet.length ? { cls:"v-bad", v:"IPF (Likely) → IPF로 볼 수 있음", d:`충족: ${likelyMet.join(", ")}` } : { cls:"v-mid", v:"IPF (Likely)", d:"각주 a 조건 중 하나를 만족해야 함" },
+      Indeterminate: { cls:"v-mid", v:"Indeterminate", d:"조직이 불충분하면 진단 보류, 충분하면 다학제 논의로 재분류" },
+      "Non-IPF": { cls:"v-info", v:"IPF 아님 (Non-IPF)", d:"" }
+    };
+    const m = map[r];
+    out.verdicts.push({ cls:m.cls, k:"HRCT × 조직 조합", v:m.v, d:`${m.d} ${cite("ild",91,"표 3")}` });
+    if (hx === "none" && (i.ct === "ind" || i.ct === "alt")) {
+      out.plans.push({ title:"다음 단계", rx:"다학제 논의 → BAL, 외과적 폐생검 ± 경기관지 냉동폐생검", list:[
+        `외과적 폐생검은 최소 2개 엽에서 ${cite("ild",92)}`,
+        `냉동폐생검(TBLC)은 경험 많은 기관에 한해 외과적 생검 대체 고려 ${cite("ild",92)}`,
+        `UIP가 아니면 BAL 세포분획·CD4/CD8이 감별에 도움 ${cite("ild",92)}`], why: cite("ild",90,"그림 6") });
+    } else if (r === "Likely" && !likelyMet.length) {
+      out.plans.push({ title:"확인할 것", list:[
+        `중등도 이상 견인성 기관지확장(남 ≥50세, 여 ≥60세), 망상음영 &gt;30% + 70세 이상, BAL 세포 증가 없음, 다학제 확신 중 하나 ${cite("ild",91,"표 3 각주")}`]});
+    }
+    if ((i.ct === "uip" || i.ct === "prob") && hx === "none")
+      out.notes.push(`본문: 원인이 확인되지 않고 HRCT가 UIP 또는 probable UIP이면 조직검사 없이 IPF 진단 가능 ${cite("ild",91)} (표 3에서 probable UIP + 조직 없음은 "IPF (Likely)"로 표기)`);
+    out.flags.push(`무증상이어도 ANA, RF 등 자가항체 검사 (의심 시 anti-CCP, anti-SSA/B, anti-Scl-70, ANCA 추가) ${cite("ild",91)}`);
+    out.flags.push(`약물, 직업·환경 노출(과민성폐렴), 방사선, 가족력 문진 ${cite("ild",91)}`);
+    return out;
+  },
+
+  ppf(i){
+    const out = { verdicts:[], plans:[], flags:[], needs:[], notes:[] };
+    const fvc = num(i.fvc), dlco = num(i.dlco);
+    const phys = (fvc !== null && fvc >= 5) || (dlco !== null && dlco >= 10);
+    const rad = i.r1 || i.r2 || i.r3;
+    const n = [i.sx, phys, rad].filter(Boolean).length;
+    const touched = i.sx || fvc !== null || dlco !== null || rad;
+    if (touched) {
+      const doms = []; if (i.sx) doms.push("증상"); if (phys) doms.push("생리학적"); if (rad) doms.push("영상");
+      out.verdicts.push(n >= 2
+        ? { cls:"v-bad", k:"진행성 폐섬유증", v:"PPF 기준 충족", d:`${doms.join(" + ")} (3가지 중 ${n}개) ${cite("ild",38,"표 1")}` }
+        : { cls:"v-ok", k:"진행성 폐섬유증", v:"기준 미충족", d:`3가지 중 ${n}개${doms.length ? ` (${doms.join(", ")})` : ""} ${cite("ild",38,"표 1")}` });
+      if (n >= 2) out.plans.push({ title:"항섬유화제", rx: i.stdFail ? "nintedanib" : "표준 치료에도 진행하면 nintedanib",
+        why:`표준 치료에 실패한 PPF에 nintedanib (전문가 합의, 강하게 권고). pirfenidone은 추가 연구 필요 ${cite("ild",37)}` });
+    } else out.needs.push("지난 1년의 증상·폐기능·영상 변화를 넣으면 PPF 해당 여부를 판단합니다.");
+
+    const dx = i.dx;
+    const rec = [];
+    if (dx === "ra") rec.push(`RA-ILD: 항섬유화제 사용 가능 (낮음, 조건부 권고) ${cite("ild",14)}`);
+    if (dx === "ssc") {
+      rec.push(`SSc-ILD: <b>mycophenolate mofetil</b> (낮음, 강하게 권고) ${cite("ild",14)}`);
+      if (i.sscStage === "early") rec.push(`초기 SSc-ILD 초치료로 tocilizumab 가능 (중등도, 조건부) ${cite("ild",14)}`);
+      if (i.sscStage === "modsev") rec.push(`중등도–중증 SSc-ILD에 rituximab 가능 (낮음, 조건부) ${cite("ild",14)}`);
+    }
+    if (dx === "ra" || dx === "ssc") rec.push(`CTD-ILD가 급성으로 발현·진행하면 통상 스테로이드와 면역억제제 고려 ${cite("ild",14)}`);
+    if (dx === "nsip") rec.push(`iNSIP: 일차로 스테로이드 (전문가 합의, 조건부) → 효과가 적거나 의존적이면 면역억제제 병합 (조건부) → PPF이면 항섬유화제 (강하게 권고) ${cite("ild",15)}`);
+    if (dx === "cop") rec.push(`COP: 스테로이드 (전문가 합의, 강하게 권고), 진행·재발 시 면역억제제 (조건부). 재발이 흔함 ${cite("ild",16)}`);
+    if (dx === "rbild") rec.push(`RB-ILD·DIP: <b>금연</b> 우선 (강하게 권고). RB-ILD는 기능 저하 시, DIP는 증상·폐기능 손상 시 스테로이드 ${cite("ild",17)} ${cite("ild",18)}`);
+    if (rec.length) out.plans.push({ title:"질환별 지침 권고", list: rec });
+    out.notes.push(`추적 HRCT 시기는 정해지지 않았으며, 12–24개월 간격이 진행 발견에 도움 될 수 있음(전신경화증 자료). 매년 HRCT는 폐암 등 합병증 선별에 고려 ${cite("ild",39)}`);
+    return out;
+  },
+
+  ipfTx(i){
+    const out = { verdicts:[], plans:[], flags:[], needs:[], notes:[] };
+    const aeAny = i.a1 || i.a2 || i.a3 || i.a4;
+    if (aeAny) {
+      const core = i.a1 && i.a2 && i.a4;
+      if (core && i.ctDone && i.a3) out.verdicts.push({ cls:"v-bad", k:"급성악화", v:"IPF 급성악화", d:`2016 기준 4가지 충족 ${cite("ild",116,"표 1")}` });
+      else if (i.a1 && i.a2 && !i.ctDone) out.verdicts.push({ cls:"v-mid", k:"급성악화", v:"급성악화 의증", d:`CT가 없어 4가지를 모두 확인하지 못함 ${cite("ild",116)}` });
+      else out.verdicts.push({ cls:"v-info", k:"급성악화", v:"기준 미충족", d: cite("ild",116,"표 1") });
+      if (core) out.plans.push({ title:"급성악화 관리", list:[
+        `산소 등 보존적 치료와 고용량 스테로이드가 시행되나 효과가 입증된 치료는 없고 예후 불량 ${cite("ild",115)}`,
+        `2016 개정 기준은 감염 여부를 배제 조건에서 뺐으며, 심부전·수액과다는 배제 ${cite("ild","116–117")}`]});
+    }
+    if (i.af) {
+      if (i.af === "none") out.plans.push({ title:"항섬유화제", rx:"pirfenidone 또는 nintedanib",
+        why:`FVC 감소 지연과 사망률 감소 (중등도, 강하게 권고) ${cite("ild",94)}. 급성악화 예방 목적으로도 투여 가능 (조건부) ${cite("ild",115)}` });
+      else out.plans.push({ title:"항섬유화제 사용 중", list:[
+        i.af === "pir" ? `pirfenidone: 소화기 증상, 발진·광과민성 주의 ${cite("ild",96)}` : `nintedanib: 설사 등 소화기 증상 주의 ${cite("ild",96)}`,
+        `단일 약제 효과가 불충분할 때 병합은 개별 상황을 고려해 신중히 ${cite("ild",96)}`]});
+      out.notes.push(`2023년 기준 두 약 모두 허가, 효과 우열 근거 없음, 건강보험 급여는 pirfenidone만 해당 (현재 급여 기준은 별도 확인) ${cite("ild",95)}`);
+    }
+    if (i.oldTx) out.flags.push(`와파린, 스테로이드/azathioprine/N-acetylcysteine 병합, ambrisentan, imatinib은 사용하지 않도록 강하게 권고 ${cite("ild",96)}`);
+    if (i.hypox) out.flags.push(`산소요법: 안정 시 저산소증 또는 운동 시 SpO₂ 85–89%로 감소하면 시행 ${cite("ild",96)}`);
+    if (i.phSus) out.flags.push(`폐동맥고혈압 동반 평가 필요 (IPF의 14–50%, 사망률 3배 이상) ${cite("ild",10)}`);
+    if (i.af || i.hypox || i.phSus || i.oldTx) {
+      out.plans.push({ title:"함께 관리", list:[
+        `호흡재활, 기침·호흡곤란 대증치료, 경과 교육과 완화의료 ${cite("ild",96)}`,
+        `폐기능은 진단 시, 6개월, 12개월에 시행해 초기 악화 속도 평가 ${cite("ild",11)}`,
+        `폐암 위험이 일반인의 8배 이상, 수면무호흡 흔함 (CPAP 효과적) ${cite("ild",10)}`]});
+    }
+    if (!aeAny && !i.af && !i.hypox && !i.phSus && !i.oldTx) out.needs.push("급성악화 기준이나 안정 시 관리 항목을 넣으면 권고를 보여줍니다.");
+    return out;
+  },
+
+};
+
+/* ==========================================================
+   자유 입력 → 입력칸 자동 채우기 (규칙 기반)
+   이후 LLM으로 바꿀 수 있도록 같은 형식(필드명: 값)을 돌려줍니다.
+   ========================================================== */
+const Parser = {
+  parse(text){
+    const t = " " + text.replace(/\s+/g, " ") + " ";
+    const low = t.toLowerCase();
+    const r = { disease:null, mode:null, fields:{}, found:[] };
+    const g0 = (re) => { const m = t.match(re); return m ? m[1] : null; };
+    const set0 = (k, v, label) => { if (v !== null && v !== undefined) { r.fields[k] = v; r.found.push(label); } };
+    const wt0 = g0(/(\d{2,3}(?:\.\d)?)\s*kg/i);
+    const age0 = g0(/(\d{1,3})\s*(?:세|yo|y\/o)/i);
+
+    // ---- 병원획득 폐렴 ----
+    if (/(병원\s*획득|\bHAP\b|\bVAP\b|인공호흡기\s*관련\s*폐렴|원내\s*폐렴)/i.test(t)) {
+      r.disease = "hap"; r.mode = "main";
+      if (/(\bVAP\b|인공호흡기|기도\s*삽관|기관\s*삽관)/i.test(t)) set0("type","vap","VAP"); else set0("type","hap","HAP");
+      if (/(패혈성\s*쇼크|septic\s*shock|승압제)/i.test(t)) set0("shock", true, "패혈성 쇼크");
+      if (/(90일|최근\s*3개월)[^.]{0,15}항생제/.test(t)) set0("iv90", true, "90일 내 항생제");
+      if (/(ARDS|급성호흡곤란증후군)/i.test(t)) set0("ards", true, "ARDS");
+      if (/(CRRT|투석|신대체)/i.test(t)) set0("rrt", true, "신대체요법");
+      if (/(카바페넴\s*내성|\bCRE\b|\bCRAB\b|\bCRPA\b|carbapenem[- ]resistant)/i.test(t)) set0("org","cr","카바페넴 내성균");
+      else if (/(녹농균|pseudomonas)/i.test(t)) set0("org","pa","녹농균");
+      else if (/(acinetobacter|아시네토박터|스테노트로포모나스|stenotrophomonas)/i.test(t)) set0("org","ab","비발효 그람음성균");
+      else if (/MRSA/i.test(t)) set0("org","mrsa","MRSA");
+      else if (/(klebsiella|클렙시엘라|e\.?\s*coli|대장균|MSSA)/i.test(t)) set0("org","other","감수성 균");
+      const d = g0(/항생제[^.,]{0,12}?(\d{1,2})\s*일/) || g0(/(\d{1,2})\s*일\s*(?:째|간)?\s*(?:항생제|치료)/); set0("days", d, `항생제 ${d}일째`);
+      if (/(호전|좋아|반응\s*(좋|양호))/.test(t)) set0("resp","good","반응 좋음"); else if (/(악화|반응\s*(없|불량))/.test(t)) set0("resp","poor","반응 불충분");
+      if (/(면역\s*저하|이식|항암\s*중|호중구\s*감소)/.test(t)) set0("immuno", true, "면역저하");
+      set0("stage", r.fields.days || r.fields.resp ? "duration" : r.fields.org ? "culture" : "empiric", "");
+      return r;
+    }
+    // ---- 결핵 ----
+    const otherAirway = /(copd|만성\s*폐쇄성|천식|asthma)/i.test(t);
+    if (!otherAirway && /(결핵|\bTB\b|\bLTBI\b|IGRA\s*양성|잠복)/i.test(t)) {
+      r.disease = "tb";
+      if (/(잠복|LTBI|IGRA\s*양성|TST\s*양성)/i.test(t) && !/활동성\s*결핵\s*(진단|확진)/.test(t)) {
+        r.mode = "ltbi";
+        set0("wt", wt0, `${wt0} kg`);
+        if (/활동성[^.]{0,10}(배제|없)/.test(t)) set0("activeOut", true, "활동성 배제");
+        if (/(다제\s*내성|MDR)/i.test(t)) set0("index","mdr","전염원 다제내성");
+        else if (/(이소니아지드|INH)\s*(단독\s*)?내성/i.test(t)) set0("index","hmono","전염원 INH 내성");
+        else if (/(리팜핀|RIF)\s*(단독\s*)?내성/i.test(t)) set0("index","rmono","전염원 RIF 내성");
+        if (/(와파린|warfarin|항응고|항전간|면역억제제|cyclosporin|tacrolimus|항레트로)/i.test(t)) set0("ddi", true, "상호작용 약물");
+        if (/(B형\s*간염|C형\s*간염|간경화|지방간|알코올성)/.test(t)) set0("liverRisk", true, "간독성 위험");
+        if (/임신/.test(t)) set0("preg", true, "임신");
+        if (age0 && Number(age0) >= 65) set0("old", true, `${age0}세`);
+      } else if (/(ALT|AST|간\s*수치|간기능|간독성|발진|두드러기|혈소판|자반|관절통|통풍|요산|시력|색각|SJS)/i.test(t)) {
+        r.mode = "ae";
+        if (/(ALT|AST|간\s*수치|간기능|간독성)/i.test(t)) {
+          set0("kind","liver","간독성");
+          const x = g0(/(?:ALT|AST|간\s*수치)[^0-9]{0,12}(\d+(?:\.\d+)?)\s*배/i) || g0(/정상\s*(?:상한|상한치)[^0-9]{0,6}(\d+(?:\.\d+)?)\s*배/); set0("altx", x, `ALT ${x}배`);
+          if (/(오심|구토|황달|식욕\s*저하|우상복부)/.test(t)) set0("hepSx", true, "간염 증상");
+          if (/(B형|C형|간경화|간질환)/.test(t)) set0("baseLiver", true, "기존 간질환");
+        } else if (/(SJS|점막|스티븐스)/i.test(t)) { set0("kind","rash","발진"); set0("rashSev","sjs","SJS 의심"); }
+        else if (/(발진|두드러기)/.test(t)) { set0("kind","rash","발진"); set0("rashSev", /(심한|전신)/.test(t) ? "severe" : "mild", "발진 정도"); }
+        else if (/(혈소판|자반)/.test(t)) set0("kind","plt","혈소판 감소");
+        else if (/(관절통|통풍|요산)/.test(t)) { set0("kind","joint","관절통·요산"); if (/통풍/.test(t)) set0("gout", true, "통풍"); }
+        else if (/(시력|색각)/.test(t)) set0("kind","eye","시력 변화");
+      } else if (/(중단|끊|안\s*먹|복용\s*중지)/.test(t)) {
+        r.mode = "int";
+        if (/(집중|초기|첫\s*2개월|1개월째)/.test(t)) set0("phase","intensive","집중치료기"); else if (/유지/.test(t)) set0("phase","maint","유지치료기");
+        const dd = g0(/(\d{1,3})\s*일\s*(?:간|동안)?\s*(?:중단|끊|안)/); const mm = g0(/(\d)\s*(?:개월|달)\s*(?:간|동안)?\s*(?:중단|끊|안)/);
+        if (dd) set0("gap", dd, `${dd}일 중단`); else if (mm) set0("gap", String(Number(mm)*30), `${mm}개월 중단`);
+        const pc = g0(/(\d{1,3})\s*%\s*(?:복용|먹)/); set0("pct", pc, `${pc}% 복용`);
+        if (/도말\s*양성/.test(t)) set0("smear","pos","도말 양성"); else if (/도말\s*음성/.test(t)) set0("smear","neg","도말 음성");
+      } else {
+        r.mode = "rx";
+        if (/(다제\s*내성|MDR|리팜핀\s*내성|RR-?TB|rpoB)/i.test(t)) set0("dst", /퀴놀론\s*내성|pre-?XDR|FQ\s*내성/i.test(t) ? "mdr_fqr" : "mdr_fqs", "다제내성");
+        else if (/(이소니아지드|INH)\s*(단독\s*)?내성|Hr-?TB|katG|inhA/i.test(t)) set0("dst","hr","INH 단독내성");
+        else if (/감수성\s*(확인|결과\s*모두)/.test(t)) set0("dst","confirmed","감수성 확인");
+        else set0("dst","presumed","감수성 추정");
+        set0("wt", wt0, `${wt0} kg`); set0("age", age0, `${age0}세`);
+        if (/공동/.test(t)) set0("cav", true, "공동");
+        if (/2\s*개월[^.]{0,15}배양\s*양성/.test(t)) set0("cx2", true, "2개월 배양 양성");
+        if (/임신|수유/.test(t)) set0("preg", true, "임신·수유");
+        if (/(간경화|간질환|B형\s*간염|C형\s*간염)/.test(t)) set0("liver", true, "간질환");
+        if (/(신부전|투석|CKD)/i.test(t)) set0("renal", true, "신부전");
+        if (/HIV/i.test(t)) set0("hiv", true, "HIV");
+        if (/피라진아미드\s*(못|불가|금기)|PZA\s*(불가|금기)/i.test(t)) set0("noZ", true, "PZA 불가");
+      }
+      return r;
+    }
+    // ---- ILD ----
+    if (!otherAirway && /(\bILA\b|간질\s*폐\s*이상|간질성|\bILD\b|\bIPF\b|\bUIP\b|폐\s*섬유|NSIP|기질화\s*폐렴)/i.test(t)) {
+      r.disease = "ild";
+      if (/(\bILA\b|간질\s*폐\s*이상|우연히|검진\s*CT|건강\s*검진)/i.test(t)) {
+        r.mode = "ila";
+        if (/(우연|검진|다른\s*목적|병기\s*CT|staging)/i.test(t)) set0("incidental", true, "우연 발견");
+        if (/(5\s*%\s*이상)/.test(t)) set0("ext5", true, "5% 이상");
+        if (/(벌집|honeycomb)/i.test(t)) { set0("sub","subf","흉막하 섬유성"); set0("pat","hc","벌집모양"); }
+        else if (/(견인성|traction|섬유성|fibrotic)/i.test(t)) { set0("sub","subf","흉막하 섬유성"); set0("pat","nohc","벌집모양 없음"); }
+        else if (/(비흉막하|non-?subpleural)/i.test(t)) set0("sub","nonsub","비흉막하");
+        else if (/(흉막하|subpleural)/i.test(t)) set0("sub","subnf","흉막하 비섬유성");
+        if (/(흡연|smok)/i.test(t)) set0("smk", true, "흡연");
+        if (/(면역항암|항암|ICI|pembrolizumab|nivolumab|atezolizumab|durvalumab)/i.test(t)) set0("drug", true, "항암·면역항암");
+        if (/(방사선|RT\b)/i.test(t)) set0("rt", true, "방사선");
+        if (/(수술|절제|lobectomy|폐엽\s*절제)/i.test(t)) set0("surg", true, "흉부수술");
+        if (/(호흡곤란|FVC\s*저하|DLco\s*저하|폐기능\s*(저하|이상))/i.test(t)) set0("sig", true, "증상·폐기능 이상");
+      } else if (/(급성\s*악화|pirfenidone|피르페니돈|nintedanib|닌테다닙|항섬유)/i.test(t)) {
+        r.mode = "tx";
+        if (/IPF|특발성\s*폐섬유/i.test(t)) set0("a1", true, "IPF");
+        if (/(급성\s*악화|한\s*달|30일|2주|일주일)/.test(t)) set0("a2", true, "급성 진행");
+        if (/CT/i.test(t)) set0("ctDone", true, "CT 시행");
+        if (/(간유리|GGO|ground|경화)/i.test(t)) set0("a3", true, "새 간유리음영·경화");
+        if (/(심부전\s*(아님|배제|없)|수액과다\s*(아님|배제))/.test(t)) set0("a4", true, "심부전 배제");
+        if (/(pirfenidone|피르페니돈)/i.test(t)) set0("af","pir","pirfenidone"); else if (/(nintedanib|닌테다닙)/i.test(t)) set0("af","nin","nintedanib");
+        if (/(SpO2|산소포화도)[^0-9]{0,8}8[5-9]/i.test(t)) set0("hypox", true, "운동 시 저산소");
+      } else if (/(FVC|DLco|진행|PPF|류마티스|경화증|SSc|NSIP|기질화|COP\b|RB-?ILD|DIP\b)/i.test(t)) {
+        r.mode = "ppf";
+        if (/류마티스|\bRA\b/i.test(t)) set0("dx","ra","RA-ILD"); else if (/(전신\s*경화|SSc|경피증)/i.test(t)) set0("dx","ssc","SSc-ILD");
+        else if (/NSIP/i.test(t)) set0("dx","nsip","iNSIP"); else if (/(기질화|COP\b)/i.test(t)) set0("dx","cop","COP"); else if (/(RB-?ILD|DIP\b)/i.test(t)) set0("dx","rbild","RB-ILD/DIP");
+        const fv = g0(/FVC[^0-9]{0,10}(\d+(?:\.\d+)?)\s*%/i); set0("fvc", fv, `FVC ${fv}% 감소`);
+        const dl = g0(/DLco[^0-9]{0,10}(\d+(?:\.\d+)?)\s*%/i); set0("dlco", dl, `DLco ${dl}% 감소`);
+        if (/(호흡곤란|증상)\s*(악화|증가|심해)/.test(t)) set0("sx", true, "증상 악화");
+        if (/(벌집|honeycomb)/i.test(t)) set0("r3", true, "벌집모양 증가");
+        if (/(망상|reticul)/i.test(t)) set0("r2", true, "망상음영 진행");
+        if (/(견인성|traction)/i.test(t)) set0("r1", true, "견인성 기관지확장");
+        if (/(치료\s*(에도|중에도|불구)|표준\s*치료)/.test(t)) set0("stdFail", true, "표준 치료에도 진행");
+      } else {
+        r.mode = "ipf";
+        if (/probable\s*UIP/i.test(t)) set0("ct","prob","probable UIP");
+        else if (/indeterminate/i.test(t)) set0("ct","ind","indeterminate");
+        else if (/alternative/i.test(t)) set0("ct","alt","alternative");
+        else if (/UIP/i.test(t)) set0("ct","uip","UIP");
+        if (/(견인성|traction)/i.test(t)) set0("tb", true, "견인성 기관지확장");
+        if (/(약물|류마티스|경화증|과민성|노출|석면)/.test(t)) set0("cause", true, "유발 원인");
+      }
+      return r;
+    }
+
+    const isCOPD = /copd|만성\s*폐쇄성|폐기종/i.test(t);
+    const isAsthma = /천식|asthma/i.test(t);
+    r.disease = isCOPD && !isAsthma ? "copd" : isAsthma && !isCOPD ? "asthma" : isCOPD ? "copd" : null;
+    const g = (re) => { const m = t.match(re); return m ? m[1] : null; };
+    const set = (k, v, label) => { if (v !== null && v !== undefined) { r.fields[k] = v; r.found.push(label); } };
+    const aeCtx = /(급성\s*악화로|악화로\s*(내원|입원|응급)|응급실\s*내원|exacerbation)/i.test(t) &&
+                  /(호흡수|rr|맥박|hr|spo2|산소포화|crp|vas|pef|최대호기)/i.test(t);
+
+    // 공통 수치
+    const eos = g(/(?:호산구|eos(?:inophil)?s?)\s*(?:수치)?\s*[:=]?\s*(\d{2,4})/i);
+    const fev1 = g(/fev1?\s*[:=]?\s*(\d{1,3})\s*%/i) || g(/fev1?\s*(?:은|이|는)?\s*(?:예측치의)?\s*(\d{1,3})/i);
+    const rr = g(/(?:호흡수|\brr)\s*[:=]?\s*(\d{1,2})/i);
+    const hr = g(/(?:맥박|심박수?|\bhr|\bpr)\s*[:=]?\s*(\d{2,3})/i);
+    const spo2 = g(/(?:spo2|sao2|산소\s*포화도)\s*[:=]?\s*(\d{2,3})/i);
+
+    if (r.disease === "copd") {
+      r.mode = aeCtx ? "ae" : "stable";
+      if (r.mode === "stable") {
+        set("eos", eos, `호산구 ${eos}`);
+        set("fev1", fev1, `FEV1 ${fev1}%`);
+        const mmrc = g(/mmrc\s*[:=]?\s*(\d)/i); set("mmrc", mmrc, `mMRC ${mmrc}`);
+        const cat = g(/\bcat\s*(?:점수)?\s*[:=]?\s*(\d{1,2})/i); set("cat", cat, `CAT ${cat}`);
+        // 악화 횟수
+        let sev = g(/(?:입원|응급실)\s*(\d)\s*회/) || g(/(\d)\s*회\s*(?:입원|응급실)/) || g(/(?:\(|,|\s)(\d)\s*회는?\s*입원/);
+        if (sev === null && /입원|응급실/.test(t) && /악화/.test(t)) sev = "1";
+        const tot = g(/악화\s*(?:가|를|는)?\s*(\d)\s*(?:회|번)/) || g(/(\d)\s*(?:회|번)\s*(?:의\s*)?(?:급성\s*)?악화/);
+        if (/악화\s*(없|0)/.test(t)) { set("modEx", "0", "악화 없음"); set("sevEx", "0", ""); }
+        else {
+          if (sev !== null) set("sevEx", sev, `입원 악화 ${sev}회`);
+          if (tot !== null) set("modEx", String(Math.max(0, Number(tot) - Number(sev || 0))), `외래 악화 ${Math.max(0, Number(tot) - Number(sev || 0))}회`);
+          else if (sev !== null) set("modEx", "0", "");
+        }
+        // 현재 치료
+        let tx = null;
+        if (/(삼제|triple|ics\s*[\/+]\s*la[bm]a\s*[\/+]\s*la[bm]a|트렐리지|트릭시오|브레즈트리)/i.test(t)) tx = "triple";
+        else if (/(laba\s*[\/+]\s*lama|lama\s*[\/+]\s*laba|복합\s*기관지확장제)/i.test(t)) tx = "laba_lama";
+        else if (/(ics\s*[\/+]\s*laba|laba\s*[\/+]\s*ics|흡입스테로이드\s*[\/+]?\s*laba)/i.test(t)) tx = "ics_laba";
+        else if (/(\blama\b|\blaba\b|tiotropium|티오트로피움|스피리바)/i.test(t)) tx = "mono";
+        else if (/(치료\s*(없|안\s*함|전)|약\s*(없|안)|처음\s*진단|새로\s*진단|신환)/.test(t)) tx = "none";
+        const txName = {triple:"삼제", laba_lama:"LABA+LAMA", ics_laba:"ICS+LABA", mono:"단독 기관지확장제", none:"치료 없음"};
+        if (tx) set("tx", tx, `현재 ${txName[tx]}`);
+        // 흡연
+        if (/(현재\s*흡연|흡연\s*중|current\s*smoker|흡연자)/i.test(t) && !/과거\s*흡연/.test(t)) set("smoke","current","현재 흡연");
+        else if (/(과거\s*흡연|금연|ex-?\s*smoker|former)/i.test(t)) set("smoke","former","과거 흡연");
+        else if (/(비흡연|흡연\s*력\s*없|never\s*smok)/i.test(t)) set("smoke","never","비흡연");
+        if (/(만성\s*기관지염|기침[\s·,와과]*가래\s*(많|심|지속)|가래[\s·,와과]*기침\s*(많|심))/.test(t)) set("cb", true, "만성기관지염");
+        if (/천식\s*(과거력|병력|있)/.test(t)) set("asthmaHx", true, "천식 과거력");
+      } else {
+        const vas = g(/vas\s*[:=]?\s*(\d{1,2})/i); set("vas", vas, `VAS ${vas}`);
+        set("rr", rr, `호흡수 ${rr}`); set("hr", hr, `맥박 ${hr}`); set("spo2", spo2, `SpO₂ ${spo2}`);
+        const crp = g(/crp\s*[:=]?\s*(\d+(?:\.\d+)?)/i); set("crp", crp, `CRP ${crp}`);
+        const ph = g(/ph\s*[:=]?\s*(7\.\d{1,2})/i); set("ph", ph, `pH ${ph}`);
+        const pc = g(/pa?co2\s*[:=]?\s*(\d{2,3})/i); set("paco2", pc, `PaCO₂ ${pc}`);
+        const po = g(/(?<![sS])pa?o2\s*[:=]?\s*(\d{2,3})/i); set("pao2", po, `PaO₂ ${po}`);
+        if (/호흡곤란\s*(악화|심해|증가)|숨\s*(이\s*)?(더\s*)?차/.test(t)) set("dysp", true, "호흡곤란 악화");
+        if (/가래\s*(양\s*)?(증가|늘|많아)/.test(t)) set("sput", true, "가래 증가");
+        if (/(화농|누런|노란|녹색)\s*(성\s*)?가래|purulent/i.test(t)) set("pur", true, "화농성 가래");
+        const age = g(/(\d{2})\s*(?:세|yo|y\/o)/i); if (age && Number(age) >= 65) set("r65", true, `${age}세`);
+        if (fev1 && Number(fev1) < 50) set("rfev", true, `FEV1 ${fev1}%`);
+        if (/(심부전|관상동맥|심근경색|부정맥|심장\s*질환)/.test(t)) set("rcard", true, "심장질환");
+      }
+    } else if (r.disease === "asthma") {
+      const aeA = aeCtx || /(문장|단어만|말하기|pef|최대호기)/i.test(t);
+      if (aeA) {
+        r.mode = "ae";
+        if (/단어만/.test(t)) set("talk","words","단어만 말함"); else if (/문장/.test(t)) set("talk","sent","문장 가능");
+        set("rr", rr, `호흡수 ${rr}`); set("hr", hr, `맥박 ${hr}`); set("spo2", spo2, `SpO₂ ${spo2}`);
+        const pef = g(/(?:pef|최대\s*호기\s*유량)\s*[:=]?\s*(\d{1,3})/i); set("pef", pef, `PEF ${pef}%`);
+        if (/보조근/.test(t)) set("acc", true, "호흡보조근 사용");
+        if (/(의식|혼미|졸림|호흡음\s*소실|silent\s*chest)/i.test(t)) set("lt", true, "의식 변화·호흡음 소실");
+      } else {
+        const step = g(/(\d)\s*단계/);
+        const onTx = step || /(사용\s*중|복용\s*중|치료\s*중|유지\s*중|쓰고)/.test(t);
+        if (onTx) {
+          r.mode = "fu";
+          set("step", step, `${step}단계`);
+          if (/(formoterol|포모테롤|심비코트|mart|유지[-\s]?완화)/i.test(t)) set("track","1","1안 트랙");
+          else if (/(saba|벤토린|살부타몰|salbutamol)/i.test(t)) set("track","2","2안 트랙");
+          if (/주\s*(3|4|5|6|7)\s*(회|번)\s*(이상\s*)?(주간\s*|낮\s*)?증상|거의\s*매일|매일\s*증상/.test(t)) set("q1", true, "주간 증상 주 3회↑");
+          if (/(야간|밤에?)\s*(증상|깸|깬|기침|각성|수면)/.test(t)) set("q2", true, "야간 각성");
+          if (/(saba|벤토린|완화제)[^.]{0,12}주\s*(3|4|5|6|7)\s*(회|번)/i.test(t)) set("q3", true, "완화제 주 3회↑");
+          if (/(활동|운동)\s*(제한|어려|힘들)/.test(t)) set("q4", true, "활동 제한");
+          const mo = g(/(\d{1,2})\s*개월\s*(?:간|동안)?\s*(?:잘\s*)?조절/); set("months", mo, `조절 ${mo}개월`);
+          set("fev1", fev1, `FEV1 ${fev1}%`);
+          if (/(흡입\s*(법|기\s*사용)\s*(정상|양호|좋|확인))/.test(t)) set("tech", true, "흡입법 양호");
+          if (/순응도\s*(양호|좋)/.test(t)) set("adh", true, "순응도 양호");
+          if (/(중환자실|삽관|icu)/i.test(t)) set("icu", true, "중환자실 기왕력");
+        } else {
+          r.mode = "init";
+          if (/(한\s*달에?\s*(1|한)\s*(번|회)|월\s*1회|드물)/.test(t)) set("symp","lt2m","증상 월 2회 미만");
+          else if (/(매일)[^.]{0,20}(야간|밤)/.test(t) && /(폐기능\s*(저하|낮)|fev1|최근\s*악화)/i.test(t)) set("symp","dailyLow","매일+야간+폐기능 저하");
+          else if (/(거의\s*매일|매일|야간|밤에)/.test(t)) set("symp","daily","거의 매일/야간 증상");
+          else if (/(한\s*달에?\s*[2-9]|월\s*[2-9]|주\s*[1-2]\s*(회|번))/.test(t)) set("symp","ge2m","증상 월 2회 이상");
+          if (/(흡연|중증\s*악화|입원)/.test(t) || (fev1 && Number(fev1) < 60)) set("risk", true, "악화 위험인자");
+        }
+      }
+    }
+    return r;
+  },
+  // 판정에 꼭 필요한 항목
+  required: {
+    "copd/stable": [["modEx","지난 1년 외래 악화 횟수"],["sevEx","입원·응급실 악화 횟수"],["eos","혈중 호산구"],["tx","현재 유지 치료"]],
+    "copd/ae": [["vas","호흡곤란 VAS"],["rr","호흡수"],["hr","맥박"],["spo2","SpO₂"],["crp","CRP"]],
+    "asthma/init": [["symp","증상 빈도"]],
+    "asthma/fu": [["step","현재 치료 단계"],["tech","흡입기 사용법 확인"],["adh","순응도"]],
+    "asthma/ae": [["talk","말하기"],["rr","호흡수"],["hr","맥박"],["spo2","SpO₂"],["pef","최대호기유량"]],
+    "hap/main": [["type","HAP/VAP"],["resp","치료 반응(기간 결정 시)"]],
+    "tb/rx": [["dst","감수성 상태"],["wt","체중"]],
+    "tb/ae": [["kind","부작용 종류"]],
+    "tb/int": [["phase","중단 시점"],["gap","중단 기간"]],
+    "tb/ltbi": [["activeOut","활동성 결핵 배제"],["wt","체중"]],
+    "ild/ila": [["incidental","우연 발견 여부"],["ext5","5% 이상 침범"],["sub","세부 분류"]],
+    "ild/ipf": [["ct","HRCT 양상"]],
+    "ild/ppf": [["fvc","FVC 감소"],["dlco","DLco 감소"]],
+    "ild/tx": [["a1","IPF 진단"],["ctDone","CT 시행"]]
+  }
+};
+
+/* ==========================================================
+   화면
+   ========================================================== */
+const FORMS = {
+  "copd/stable": ["f-copd","r-copd","copdStable"],
+  "copd/ae":     ["f-copdae","r-copdae","copdAE"],
+  "asthma/init": ["f-ainit","r-ainit","asthmaInit"],
+  "asthma/fu":   ["f-afu","r-afu","asthmaFU"],
+  "asthma/ae":   ["f-aae","r-aae","asthmaAE"],
+  "hap/main":    ["f-hap","r-hap","hap"],
+  "tb/rx":       ["f-tbrx","r-tbrx","tbRx"],
+  "tb/ae":       ["f-tbae","r-tbae","tbAE"],
+  "tb/int":      ["f-tbint","r-tbint","tbInt"],
+  "tb/ltbi":     ["f-ltbi","r-ltbi","ltbi"],
+  "ild/ila":     ["f-ila","r-ila","ila"],
+  "ild/ipf":     ["f-ipf","r-ipf","ipf"],
+  "ild/ppf":     ["f-ppf","r-ppf","ppf"],
+  "ild/tx":      ["f-ipftx","r-ipftx","ipfTx"]
+};
+const PANES = { "copd/stable":"copd-stable","copd/ae":"copd-ae","asthma/init":"asthma-init","asthma/fu":"asthma-fu","asthma/ae":"asthma-ae",
+  "hap/main":"hap-main","tb/rx":"tb-rx","tb/ae":"tb-ae","tb/int":"tb-int","tb/ltbi":"tb-ltbi",
+  "ild/ila":"ild-ila","ild/ipf":"ild-ipf","ild/ppf":"ild-ppf","ild/tx":"ild-tx" };
+
+function readForm(form){
+  const o = {};
+  for (const el of form.elements) {
+    if (!el.name) continue;
+    o[el.name] = el.type === "checkbox" ? el.checked : el.value;
+  }
+  return o;
+}
+function render(out, el){
+  const hasAny = out.verdicts.length || out.plans.length || out.flags.length || out.notes.length;
+  let h = "";
+  if (!hasAny && !out.needs.length) { el.innerHTML = `<div class="card empty">왼쪽에 값을 넣으면 지침 기준 판정과 다음 계획이 여기에 바로 나타납니다.</div>`; return; }
+  h += `<div class="card">`;
+  if (out.verdicts.length) h += `<div class="vrow">` + out.verdicts.map(v => `<div class="verdict ${v.cls}"><div class="k">${v.k}</div><div class="v">${v.v}</div><div class="d">${v.d}</div></div>`).join("") + `</div>`;
+  for (const n of out.needs) h += `<div class="need">입력 필요 · ${n}</div>`;
+  for (const p of out.plans) {
+    h += `<div class="plan"><h3 style="margin:0 0 4px">${p.title}</h3>`;
+    if (p.rx) h += `<div class="rx">${p.rx}</div>`;
+    if (p.why) h += `<div style="font-size:13px;margin-top:4px">${p.why}</div>`;
+    if (p.list) h += `<ul class="items">${p.list.map(x => `<li>${x}</li>`).join("")}</ul>`;
+    h += `</div>`;
+  }
+  if (out.flags.length) h += `<h3>함께 확인할 것</h3>` + out.flags.map(f => `<div class="flag">${f}</div>`).join("");
+  if (out.notes.length) h += `<h3>참고</h3><ul class="items">${out.notes.map(n => `<li>${n}</li>`).join("")}</ul>`;
+  h += `<p style="font-size:11.5px;color:var(--muted);margin:12px 0 0">지침 권고 요약이며 최종 판단은 진료 의사에게 있습니다.</p></div>`;
+  el.innerHTML = h;
+}
+function syncVis(){
+  const k = document.querySelector('#f-tbae [name=kind]').value;
+  ["liver","rash","joint"].forEach(x => document.getElementById("tbae-" + x).classList.toggle("hidden", k !== x));
+  document.getElementById("ssc-sev").classList.toggle("hidden", document.querySelector('#f-ppf [name=dx]').value !== "ssc");
+}
+function update(key){
+  syncVis();
+  const [fid, rid, fn] = FORMS[key];
+  const form = document.getElementById(fid);
+  render(Logic[fn](readForm(form)), document.getElementById(rid));
+}
+const state = { tab:"copd", mode:{ copd:"stable", asthma:"init", hap:"main", tb:"rx", ild:"ila" } };
+function showTab(tab){
+  state.tab = tab;
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  document.querySelectorAll(".tabpane").forEach(p => p.classList.toggle("hidden", p.id !== "tab-" + tab));
+  if (state.mode[tab]) showMode(tab, state.mode[tab]);
+}
+function showMode(group, mode){
+  state.mode[group] = mode;
+  document.querySelectorAll(`.modes[data-group="${group}"] .mode`).forEach(b => b.classList.toggle("on", b.dataset.mode === mode));
+  Object.entries(PANES).forEach(([k, id]) => { if (k.startsWith(group + "/")) document.getElementById(id).classList.toggle("hidden", k !== `${group}/${mode}`); });
+  update(`${group}/${mode}`);
+}
+document.getElementById("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) showTab(b.dataset.tab); });
+document.querySelectorAll(".modes").forEach(m => m.addEventListener("click", e => { const b = e.target.closest(".mode"); if (b) showMode(m.dataset.group, b.dataset.mode); }));
+Object.entries(FORMS).forEach(([key, [fid]]) => {
+  const f = document.getElementById(fid);
+  f.addEventListener("input", () => update(key));
+  f.addEventListener("change", () => update(key));
+  f.addEventListener("reset", () => setTimeout(() => { f.querySelectorAll(".filled").forEach(x => x.classList.remove("filled")); update(key); }, 0));
+});
+
+/* 자유 입력 */
+const EXAMPLES = [
+  "68세 남자 COPD, 과거 흡연. LABA/LAMA 사용 중인데 지난 1년간 악화 2회(1회 입원). 호산구 340, FEV1 45%, CAT 18, 기침 가래 많음",
+  "72세 COPD 환자 급성 악화로 응급실 내원. 호흡곤란 악화, 누런 가래 증가. VAS 7, 호흡수 26, 맥박 104, SpO2 89, CRP 35, pH 7.38, PaCO2 48. 심부전 있음",
+  "35세 여자 천식, 저용량 ICS-formoterol 유지-완화 요법(3단계) 사용 중. 주 4회 낮 증상, 밤에 깸. 흡입법 양호, 순응도 양호. FEV1 72%",
+  "천식 악화로 내원. 단어만 말할 수 있음, 호흡수 32, 맥박 118, SpO2 91, PEF 45%",
+  "VAP 의심, 기관삽관 6일째. 패혈성 쇼크로 승압제 사용 중, 최근 90일 내 항생제 사용",
+  "인공호흡기 관련 폐렴, 객담에서 녹농균. 항생제 8일째, 임상적으로 호전",
+  "새로 진단된 폐결핵, 58 kg 45세, 공동 있음, 감수성 결과 대기 중",
+  "결핵 치료 3주째 ALT 6배 상승, 오심 있음",
+  "IGRA 양성 잠복결핵, 활동성 결핵 배제됨, 62 kg, 와파린 복용 중",
+  "폐암 병기 CT에서 우연히 발견된 ILA, 흉막하 견인성 기관지확장 동반, 5% 이상. 면역항암제 예정, 과거 흡연",
+  "류마티스관절염 ILD, 치료 중에도 1년간 FVC 7% 감소, 호흡곤란 악화",
+  "IPF 환자 2주 전부터 호흡곤란 악화, CT에서 양측 간유리음영 새로 생김, 심부전 배제, pirfenidone 복용 중"
+];
+let exI = 0;
+document.getElementById("exBtn").onclick = () => { document.getElementById("free").value = EXAMPLES[exI++ % EXAMPLES.length]; };
+document.getElementById("parseBtn").onclick = () => {
+  const text = document.getElementById("free").value.trim();
+  const box = document.getElementById("parseOut");
+  if (!text) { box.innerHTML = ""; return; }
+  const r = Parser.parse(text);
+  if (!r.disease) { box.innerHTML = `<div class="need">질환을 찾지 못했습니다. COPD, 천식, 병원획득 폐렴(HAP/VAP), 결핵, ILA/ILD 중 하나를 문장에 넣어주세요.</div>`; return; }
+  const key = `${r.disease}/${r.mode}`;
+  showTab(r.disease); showMode(r.disease, r.mode);
+  const form = document.getElementById(FORMS[key][0]);
+  form.reset();
+  setTimeout(() => {
+    form.querySelectorAll(".filled").forEach(x => x.classList.remove("filled"));
+    for (const [k, v] of Object.entries(r.fields)) {
+      const el = form.elements[k]; if (!el) continue;
+      if (el.type === "checkbox") el.checked = !!v; else el.value = v;
+      el.classList.add("filled");
+    }
+    update(key);
+    if (window.innerWidth < 860) document.getElementById(FORMS[key][1]).scrollIntoView({behavior:"smooth"});
+    const miss = Parser.required[key].filter(([k]) => !(k in r.fields)).map(([, l]) => l);
+    const modeName = { "copd/stable":"COPD · 안정 시", "copd/ae":"COPD · 급성악화", "asthma/init":"천식 · 초기 치료", "asthma/fu":"천식 · 추적", "asthma/ae":"천식 · 급성악화",
+      "hap/main":"병원획득 폐렴", "tb/rx":"결핵 · 처방", "tb/ae":"결핵 · 부작용", "tb/int":"결핵 · 치료 중단", "tb/ltbi":"잠복결핵",
+      "ild/ila":"ILD · ILA", "ild/ipf":"ILD · IPF 진단", "ild/ppf":"ILD · 진행성 폐섬유증", "ild/tx":"ILD · IPF 치료" }[key];
+    box.innerHTML = `<div class="chips"><span class="chip" style="background:var(--navy);color:#fff">${modeName}</span>${r.found.filter(Boolean).map(f => `<span class="chip">${f}</span>`).join("")}</div>` +
+      (miss.length ? `<div class="chips">${miss.map(m => `<span class="chip miss">확인 필요: ${m}</span>`).join("")}</div>` : "");
+  }, 0);
+};
+
+showTab("copd");
+</script>
+</body>
+</html>
